@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="aperture">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Aperture · Research workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="components.css">
+  <script defer src="reports.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="outlook-components.js"></script>
+  <script defer src="jepa.js"></script>
+  <script defer src="schema.js"></script>
+  <script defer src="component-render.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="transition.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#report-title">Skip to report</a>
+  <header class="mast">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Aperture</div>
+    <nav id="reports" aria-label="Research reports"></nav>
+    <div class="mast-actions">
+      <button id="focus-canvas" aria-pressed="false" aria-controls="workspace">Focus canvas</button>
+      <button id="compile" aria-pressed="false" aria-controls="reading">Compile report</button>
+    </div>
+  </header>
+  <main>
+    <section class="brief" aria-labelledby="report-title">
+      <div><p class="eyebrow">Review draft <span>/</span> <time id="as-of"></time></p><h1 id="report-title" tabindex="-1"></h1></div>
+      <p class="question" id="dek"></p>
+    </section>
+    <div id="workspace">
+      <div class="tools" aria-label="Workspace controls">
+        <div class="tool-group" aria-label="Panel sizes" role="group">
+          <button id="expand-all">Expand all</button><button id="compact-all">Compact all</button>
+          <button id="dock-all">Minimize all</button><button id="restore-all" disabled>Restore</button>
+        </div>
+        <div class="tool-group view-tools" aria-label="Camera" role="group">
+          <button id="mode" hidden>Canvas view</button>
+          <span id="camera-tools">
+            <button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom" aria-label="Zoom level">100%</output><button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="fit">Fit all</button><button id="view-reset">Reset view</button>
+          </span>
+        </div>
+      </div>
+      <p id="workspace-help" class="workspace-help"></p>
+      <div class="stage" id="canvas" aria-label="Research canvas" aria-describedby="workspace-help" tabindex="0">
+        <div class="pan-surface" aria-hidden="true"></div><div class="world"></div>
+        <div class="reader-hint" role="status"></div>
+      </div>
+    </div>
+    <section id="reading" aria-labelledby="reading-title" hidden>
+      <header class="reading-head"><div><div class="eyebrow">Saved evidence</div><h2 id="reading-title" tabindex="-1">Compiled report</h2></div><button id="print">Print / Save PDF</button></header>
+      <p id="inclusion">Includes undocked panels at their current reading depth, wherever they are on the canvas.</p>
+      <div class="reading-options"><output id="included" aria-live="polite"></output><label><input type="checkbox" id="include-docked"> Include docked panels as compact</label></div>
+      <div id="executive"></div>
+      <nav id="reading-nav" aria-label="Report contents"></nav>
+      <div id="reading-sections"></div>
+      <section id="reading-sources" hidden></section>
+      <div class="annotation"><label for="note">Your report notes</label><textarea id="note" rows="3" maxlength="4000" placeholder="Add a note for this report"></textarea><p id="printed-note" hidden></p></div>
+    </section>
+    <noscript>This research workspace requires JavaScript.</noscript>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <footer class="dock"><div id="windows" role="group" aria-label="Window dock"></div><button id="reset">Reset layout</button></footer>
+  <template id="window-template">
+    <section class="window" hidden>
+      <header class="titlebar"><button class="move"><span class="grip" aria-hidden="true">⠿</span><span class="window-name"></span></button><button class="read">Read</button><button class="sizes" title="Reading size" aria-haspopup="menu" aria-expanded="false">↗</button><button class="min" title="Dock window">−</button></header>
+      <div class="payload" tabindex="0"></div>
+      <button class="resize"></button>
+    </section>
+  </template>
+  <div id="size-menu" role="menu" aria-label="Reading size" hidden>
+    <button role="menuitem" data-size="compact">Compact</button>
+    <button role="menuitem" data-size="launch">Launch size</button>
+    <button role="menuitem" data-size="deep">Deep reading</button>
+    <button role="menuitem" data-size="full">Full evidence</button>
+  </div>
+</body>
+</html>

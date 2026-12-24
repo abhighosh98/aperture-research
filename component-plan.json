@@ -1,0 +1,788 @@
+{
+  "catalogVersion": 1,
+  "reports": [
+    {
+      "id": "ai",
+      "title": "State of AI in 2027",
+      "cutoff": "2026-12-24",
+      "readingOrder": [
+        "adoption",
+        "enterprise",
+        "compute",
+        "signals",
+        "field",
+        "alab-loop",
+        "outlook",
+        "sources"
+      ],
+      "decisions": [
+        {
+          "id": "field",
+          "kind": "media",
+          "intent": "media",
+          "reason": "A licensed local visual adds context with attribution.",
+          "method": "inherited",
+          "sources": [
+            "alab",
+            "metr"
+          ]
+        },
+        {
+          "id": "adoption",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "rps"
+          ]
+        },
+        {
+          "id": "signals",
+          "kind": "facts",
+          "intent": "facts",
+          "reason": "Sourced headline findings establish the main evidence.",
+          "method": "inherited",
+          "sources": [
+            "metr",
+            "mck",
+            "census",
+            "rps",
+            "consumer",
+            "iea",
+            "eu",
+            "payroll",
+            "claude"
+          ]
+        },
+        {
+          "id": "enterprise",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "mck"
+          ]
+        },
+        {
+          "id": "compute",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "iea"
+          ]
+        },
+        {
+          "id": "outlook",
+          "kind": "outlook",
+          "intent": "outlook",
+          "reason": "The scenario depends on stated assumptions and evidence.",
+          "method": "inherited",
+          "sources": [
+            "metr",
+            "mck",
+            "census",
+            "payroll",
+            "safety",
+            "iea",
+            "eu"
+          ]
+        },
+        {
+          "id": "sources",
+          "kind": "sources",
+          "intent": "sources",
+          "reason": "The primary evidence needs traceable source records.",
+          "method": "inherited",
+          "sources": [
+            "metr",
+            "mck",
+            "census",
+            "rps",
+            "consumer",
+            "iea",
+            "eu",
+            "payroll",
+            "claude",
+            "safety",
+            "rps-tracker",
+            "pew-chat",
+            "census-sector",
+            "alab"
+          ]
+        },
+        {
+          "id": "alab-loop",
+          "kind": "flow",
+          "intent": "procedure",
+          "reason": "Ordered steps and directed transitions support a process diagram.",
+          "method": "rule",
+          "sources": [
+            "alab",
+            "metr"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "metr",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "type": "Independent evaluation"
+        },
+        {
+          "id": "mck",
+          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+          "type": "Respondent survey"
+        },
+        {
+          "id": "census",
+          "url": "https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf",
+          "type": "Official business survey"
+        },
+        {
+          "id": "rps",
+          "url": "https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREALL",
+          "type": "Representative survey"
+        },
+        {
+          "id": "consumer",
+          "url": "https://www.nber.org/papers/w35953",
+          "type": "Transaction study"
+        },
+        {
+          "id": "iea",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "type": "Estimate and projection"
+        },
+        {
+          "id": "eu",
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline",
+          "type": "Official schedule"
+        },
+        {
+          "id": "payroll",
+          "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+          "type": "Observational payroll"
+        },
+        {
+          "id": "claude",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+          "type": "Provider telemetry"
+        },
+        {
+          "id": "safety",
+          "url": "https://internationalaisafetyreport.org/publication/2026-report-executive-summary",
+          "type": "Research synthesis"
+        },
+        {
+          "id": "rps-tracker",
+          "url": "https://www.genaiadoptiontracker.com/",
+          "type": "Survey companion"
+        },
+        {
+          "id": "pew-chat",
+          "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/",
+          "type": "Representative survey"
+        },
+        {
+          "id": "census-sector",
+          "url": "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html",
+          "type": "Official business survey"
+        },
+        {
+          "id": "alab",
+          "url": "https://www.nature.com/articles/s41586-023-06734-w",
+          "type": "Experimental workflow"
+        }
+      ]
+    },
+    {
+      "id": "genz",
+      "title": "Gen Z at work in 2027",
+      "cutoff": "2026-12-24",
+      "readingOrder": [
+        "affordability",
+        "signals",
+        "culture",
+        "workplace",
+        "career-paths",
+        "outlook",
+        "sources"
+      ],
+      "decisions": [
+        {
+          "id": "affordability",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "deloitte"
+          ]
+        },
+        {
+          "id": "signals",
+          "kind": "facts",
+          "intent": "facts",
+          "reason": "Sourced headline findings establish the main evidence.",
+          "method": "inherited",
+          "sources": [
+            "deloitte",
+            "nyfed",
+            "youth",
+            "wages",
+            "pew-social",
+            "deloitte25",
+            "gallup-us",
+            "gallup-global",
+            "gallup-quarter",
+            "tenure",
+            "adp-dec",
+            "adp-aug"
+          ]
+        },
+        {
+          "id": "workplace",
+          "kind": "media",
+          "intent": "media",
+          "reason": "A licensed local visual adds context with attribution.",
+          "method": "inherited",
+          "sources": [
+            "gallup-global",
+            "hybrid-rct",
+            "gallup-us",
+            "nyfed",
+            "youth",
+            "tenure"
+          ]
+        },
+        {
+          "id": "culture",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "pew-social",
+            "tenure"
+          ]
+        },
+        {
+          "id": "outlook",
+          "kind": "outlook",
+          "intent": "outlook",
+          "reason": "The scenario depends on stated assumptions and evidence.",
+          "method": "inherited",
+          "sources": [
+            "deloitte",
+            "nyfed",
+            "gallup-us",
+            "gallup-global",
+            "adp-dec",
+            "gallup-quarter",
+            "wages",
+            "youth",
+            "adp-aug",
+            "pew-social"
+          ]
+        },
+        {
+          "id": "sources",
+          "kind": "sources",
+          "intent": "sources",
+          "reason": "The primary evidence needs traceable source records.",
+          "method": "inherited",
+          "sources": [
+            "deloitte",
+            "deloitte25",
+            "pew-social",
+            "nyfed",
+            "youth",
+            "tenure",
+            "wages",
+            "gallup-us",
+            "gallup-global",
+            "gallup-quarter",
+            "adp-dec",
+            "adp-aug",
+            "deloitte-detail",
+            "pew-milestones",
+            "tenure-summary",
+            "hybrid-rct",
+            "ai-field"
+          ]
+        },
+        {
+          "id": "career-paths",
+          "kind": "matrix",
+          "intent": "comparison",
+          "reason": "Several options have evidence across shared comparison criteria.",
+          "method": "rule",
+          "sources": [
+            "deloitte",
+            "deloitte-detail"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "deloitte",
+          "url": "https://www.deloitte.com/global/en/about/press-room/deloitte-2026-gen-z-and-millennial-survey.html",
+          "type": "Respondent survey"
+        },
+        {
+          "id": "deloitte25",
+          "url": "https://www.deloitte.com/us/en/insights/topics/talent/2025-gen-z-millennial-survey.html",
+          "type": "Earlier survey wave"
+        },
+        {
+          "id": "pew-social",
+          "url": "https://www.pewresearch.org/internet/fact-sheet/social-media/?app=1",
+          "type": "Representative survey"
+        },
+        {
+          "id": "nyfed",
+          "url": "https://www.newyorkfed.org/research/college-labor-market?stream=business",
+          "type": "Labor market indicators"
+        },
+        {
+          "id": "youth",
+          "url": "https://www.bls.gov/news.release/youth.nr0.htm",
+          "type": "Official labor statistics"
+        },
+        {
+          "id": "tenure",
+          "url": "https://www.bls.gov/news.release/tenure.t01.htm",
+          "type": "Official labor statistics"
+        },
+        {
+          "id": "wages",
+          "url": "https://www.bls.gov/news.release/archives/wkyeng_10212026.htm",
+          "type": "Official labor statistics"
+        },
+        {
+          "id": "gallup-us",
+          "url": "https://www.gallup.com/workplace/701486/employee-engagement-declines-2020-peak.aspx",
+          "type": "Employee survey"
+        },
+        {
+          "id": "gallup-global",
+          "url": "https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx",
+          "type": "Employee survey"
+        },
+        {
+          "id": "gallup-quarter",
+          "url": "https://www.gallup.com/workplace/716117/employee-engagement-below-first-time-years.aspx",
+          "type": "Employee survey"
+        },
+        {
+          "id": "adp-dec",
+          "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf#page=1",
+          "type": "Observational payroll"
+        },
+        {
+          "id": "adp-aug",
+          "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+          "type": "Observational payroll"
+        },
+        {
+          "id": "deloitte-detail",
+          "url": "https://www.deloitte.com/global/en/insights/topics/talent/gen-z-and-millennial-workforce-trends.html",
+          "type": "Survey companion"
+        },
+        {
+          "id": "pew-milestones",
+          "url": "https://www.pewresearch.org/short-reads/2026/07/17/majorities-of-americans-say-key-financial-milestones-are-harder-for-todays-young-adults-to-reach/",
+          "type": "Survey and historical analysis"
+        },
+        {
+          "id": "tenure-summary",
+          "url": "https://www.bls.gov/news.release/tenure.htm",
+          "type": "Survey companion"
+        },
+        {
+          "id": "hybrid-rct",
+          "url": "https://www.nature.com/articles/s41586-024-07500-2",
+          "type": "Randomized trial"
+        },
+        {
+          "id": "ai-field",
+          "url": "https://www.nber.org/papers/w31161",
+          "type": "Field study"
+        }
+      ]
+    },
+    {
+      "id": "jepa",
+      "title": "JEPA architecture",
+      "cutoff": "2026-12-24",
+      "readingOrder": [
+        "signals",
+        "architecture",
+        "train-loop",
+        "objectives",
+        "implementation",
+        "variants",
+        "milestones",
+        "planning",
+        "benchmarks",
+        "practice",
+        "sources"
+      ],
+      "decisions": [
+        {
+          "id": "signals",
+          "kind": "facts",
+          "intent": "facts",
+          "reason": "Sourced headline findings establish the main evidence.",
+          "method": "inherited",
+          "sources": [
+            "proposal",
+            "ijepa",
+            "vjepa2",
+            "vjepa21",
+            "v2-code",
+            "lejepa",
+            "ranking"
+          ]
+        },
+        {
+          "id": "benchmarks",
+          "kind": "chart",
+          "intent": "chart",
+          "reason": "Numerical evidence has a stated unit, population and period.",
+          "method": "inherited",
+          "sources": [
+            "vjepa",
+            "vjepa2",
+            "vjepa21"
+          ]
+        },
+        {
+          "id": "sources",
+          "kind": "sources",
+          "intent": "sources",
+          "reason": "The primary evidence needs traceable source records.",
+          "method": "inherited",
+          "sources": [
+            "proposal",
+            "ijepa",
+            "ij-code",
+            "vjepa",
+            "v1-code",
+            "vjepa2",
+            "v2-code",
+            "v2-notebook",
+            "vjepa21",
+            "lejepa",
+            "lej-code",
+            "lewm",
+            "lewm-code",
+            "wm",
+            "wm-code",
+            "tjepa",
+            "tj-code",
+            "robjepa",
+            "lajepa",
+            "intact",
+            "sadl",
+            "ranking",
+            "intact-zero",
+            "post-control",
+            "roll",
+            "badas",
+            "badas-model",
+            "demo"
+          ]
+        },
+        {
+          "id": "architecture",
+          "kind": "architecture",
+          "intent": "dependencies",
+          "reason": "Named modules and dependency edges support a structural diagram.",
+          "method": "rule",
+          "sources": [
+            "ijepa",
+            "ij-code",
+            "vjepa",
+            "vjepa2",
+            "vjepa21",
+            "v2-code",
+            "lejepa"
+          ]
+        },
+        {
+          "id": "train-loop",
+          "kind": "flow",
+          "intent": "procedure",
+          "reason": "Ordered steps and directed transitions support a process diagram.",
+          "method": "rule",
+          "sources": [
+            "ijepa",
+            "ij-code",
+            "vjepa",
+            "vjepa2",
+            "vjepa21",
+            "lejepa",
+            "sadl"
+          ]
+        },
+        {
+          "id": "objectives",
+          "kind": "math",
+          "intent": "formalism",
+          "reason": "The source defines an objective and its symbols.",
+          "method": "rule",
+          "sources": [
+            "ijepa",
+            "ij-code",
+            "vjepa2",
+            "vjepa21",
+            "lejepa"
+          ]
+        },
+        {
+          "id": "implementation",
+          "kind": "code",
+          "intent": "implementation",
+          "reason": "A sourced algorithm or interface supports an implementation example.",
+          "method": "rule",
+          "sources": [
+            "ijepa",
+            "ij-code",
+            "vjepa2",
+            "vjepa21",
+            "v2-code",
+            "v2-notebook",
+            "lej-code",
+            "lewm-code",
+            "tj-code"
+          ]
+        },
+        {
+          "id": "variants",
+          "kind": "matrix",
+          "intent": "comparison",
+          "reason": "Several options have evidence across shared comparison criteria.",
+          "method": "rule",
+          "sources": [
+            "ijepa",
+            "ij-code",
+            "vjepa",
+            "vjepa2",
+            "vjepa21",
+            "lejepa",
+            "lewm",
+            "tjepa",
+            "v2-code"
+          ]
+        },
+        {
+          "id": "milestones",
+          "kind": "timeline",
+          "intent": "chronology",
+          "reason": "Dated milestones and their status support a chronology.",
+          "method": "rule",
+          "sources": [
+            "proposal",
+            "ijepa",
+            "vjepa",
+            "vjepa2",
+            "lejepa",
+            "wm",
+            "lewm",
+            "vjepa21",
+            "v2-code",
+            "robjepa",
+            "lajepa",
+            "sadl",
+            "badas",
+            "badas-model",
+            "post-control",
+            "roll"
+          ]
+        },
+        {
+          "id": "planning",
+          "kind": "flow",
+          "intent": "procedure",
+          "reason": "Ordered steps and directed transitions support a process diagram.",
+          "method": "rule",
+          "sources": [
+            "vjepa2",
+            "demo",
+            "ranking",
+            "intact"
+          ]
+        },
+        {
+          "id": "practice",
+          "kind": "text",
+          "intent": "explanation",
+          "reason": "Structured prose fits the available explanatory evidence.",
+          "method": "rule",
+          "sources": [
+            "demo",
+            "wm",
+            "wm-code",
+            "lewm",
+            "lewm-code",
+            "tjepa",
+            "tj-code",
+            "ranking",
+            "intact",
+            "intact-zero",
+            "badas",
+            "badas-model",
+            "roll"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "proposal",
+          "url": "https://openreview.net/forum?id=BZ5a1r-kVsf",
+          "type": "Position paper"
+        },
+        {
+          "id": "ijepa",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html",
+          "type": "Peer-reviewed conference paper"
+        },
+        {
+          "id": "ij-code",
+          "url": "https://github.com/facebookresearch/ijepa/blob/main/src/train.py",
+          "type": "Official training code"
+        },
+        {
+          "id": "vjepa",
+          "url": "https://arxiv.org/abs/2404.08471",
+          "type": "Peer-reviewed journal paper"
+        },
+        {
+          "id": "v1-code",
+          "url": "https://github.com/facebookresearch/jepa",
+          "type": "Official code"
+        },
+        {
+          "id": "vjepa2",
+          "url": "https://arxiv.org/abs/2506.09985",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "v2-code",
+          "url": "https://github.com/facebookresearch/vjepa2",
+          "type": "Official release and code"
+        },
+        {
+          "id": "v2-notebook",
+          "url": "https://github.com/facebookresearch/vjepa2/blob/main/vjepa2_demo.ipynb",
+          "type": "Author project"
+        },
+        {
+          "id": "vjepa21",
+          "url": "https://arxiv.org/abs/2603.14482",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "lejepa",
+          "url": "https://arxiv.org/abs/2511.08544",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "lej-code",
+          "url": "https://github.com/galilai-group/lejepa",
+          "type": "Author code"
+        },
+        {
+          "id": "lewm",
+          "url": "https://arxiv.org/abs/2603.19312",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "lewm-code",
+          "url": "https://github.com/lucas-maes/le-wm",
+          "type": "Author code"
+        },
+        {
+          "id": "wm",
+          "url": "https://arxiv.org/abs/2512.24497",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "wm-code",
+          "url": "https://github.com/facebookresearch/jepa-wms",
+          "type": "Author code"
+        },
+        {
+          "id": "tjepa",
+          "url": "https://arxiv.org/abs/2410.05016",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "tj-code",
+          "url": "https://github.com/jose-melo/t-jepa",
+          "type": "Author code"
+        },
+        {
+          "id": "robjepa",
+          "url": "https://arxiv.org/abs/2610.10515",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "lajepa",
+          "url": "https://arxiv.org/abs/2611.08156",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "intact",
+          "url": "https://github.com/zju3dv/INTACT-JEPA",
+          "type": "Author project"
+        },
+        {
+          "id": "sadl",
+          "url": "https://arxiv.org/abs/2611.21596",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "ranking",
+          "url": "https://arxiv.org/abs/2609.05461",
+          "type": "Independent preprint"
+        },
+        {
+          "id": "intact-zero",
+          "url": "https://roboparty.github.io/INTACT-Zero/",
+          "type": "Author demonstration"
+        },
+        {
+          "id": "post-control",
+          "url": "https://arxiv.org/abs/2612.29520",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "roll",
+          "url": "https://arxiv.org/abs/2612.37438",
+          "type": "Preprint · author results"
+        },
+        {
+          "id": "badas",
+          "url": "https://empiricearth.com/press-releases/badas-3-open-weights",
+          "type": "Company release"
+        },
+        {
+          "id": "badas-model",
+          "url": "https://huggingface.co/empiricearth/badas-3.0",
+          "type": "Released weights and model card"
+        },
+        {
+          "id": "demo",
+          "url": "https://ai.meta.com/research/vjepa",
+          "type": "Author demonstration"
+        }
+      ]
+    }
+  ]
+}

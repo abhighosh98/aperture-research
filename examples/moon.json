@@ -1,0 +1,109 @@
+{
+  "id": "lunar-month",
+  "label": "Moon",
+  "title": "Why does the Moon have two months?",
+  "dek": "The Moon returns to the same place among the stars before it shows us the same phase.",
+  "asOf": "2026-12-24",
+  "sources": [
+    {
+      "id": "nasa",
+      "title": "Moon Facts",
+      "publisher": "NASA",
+      "type": "Science overview",
+      "date": "Accessed 24 Dec 2026",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "note": "Orbit and Rotation gives rounded durations and explains the moving Earth."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "geometry",
+      "intent": "explanation",
+      "title": "A moving finish line",
+      "key": "Earth moves while the Moon orbits.",
+      "summary": "The direction to the Sun changes during one lunar orbit. The Moon needs extra time to recover the same lighting geometry.",
+      "sources": [
+        "nasa"
+      ],
+      "notes": [
+        {
+          "at": 3,
+          "title": "Precision",
+          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "sources": [
+            "nasa"
+          ]
+        }
+      ],
+      "data": {
+        "blocks": [
+          {
+            "at": 2,
+            "type": "paragraph",
+            "text": "Picture a new Moon. After one orbit relative to distant stars, Earth has advanced around the Sun. The Moon must travel a little farther before it lines up with the Sun again.",
+            "sources": [
+              "nasa"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "charts": [
+    {
+      "id": "cycles",
+      "title": "Time to return",
+      "unit": "Earth days",
+      "period": "One cycle",
+      "denominator": "Per lunar cycle",
+      "caveat": "Rounded durations exclude month-to-month variations.",
+      "max": 32,
+      "digits": 0,
+      "suffix": " d",
+      "sources": [
+        "nasa"
+      ],
+      "notes": [
+        {
+          "at": 3,
+          "title": "Precision",
+          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "sources": [
+            "nasa"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "label": "Same stars",
+          "value": 27
+        },
+        {
+          "label": "Same phase",
+          "value": 29
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "difference",
+      "value": "≈ 2 days",
+      "label": "Extra time to repeat a phase",
+      "detail": "Subtracting the rounded orbital period from the rounded phase cycle gives about two days.",
+      "sources": [
+        "nasa"
+      ],
+      "notes": [
+        {
+          "at": 3,
+          "title": "Precision",
+          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "sources": [
+            "nasa"
+          ]
+        }
+      ]
+    }
+  ]
+}
