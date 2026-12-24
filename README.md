@@ -2,7 +2,7 @@
 
 **Turn a wall of text into an infinite whiteboard.** Put a chart beside the claim you want to check. Expand it to see the evidence, then build a report from the panels you keep.
 
-**[▶ Watch the 78-second demo](docs/aperture-demo.mp4)** · [Download MP4](docs/aperture-demo.mp4?raw=true) · 720p · 6.8 MB
+**[▶ Watch the 49-second demo](docs/aperture-demo.mp4)** · [Download MP4](docs/aperture-demo.mp4?raw=true) · 720p · 4.81 MB
 
 [![Aperture opens with movable panels for media, charts and cited findings above a dock](docs/screenshots/ai-canvas.png)](docs/aperture-demo.mp4)
 
