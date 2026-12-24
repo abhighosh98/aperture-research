@@ -4,6 +4,10 @@ Explore a research question on a canvas. Resize a panel to go from a headline to
 
 A person or research agent gathers and verifies the evidence. Aperture selects components from structured evidence and renders a static site locally. No API key, service, package installation or model is required for rendering.
 
+![Gen Z at work canvas with a housing survey chart, headline figures, source links and a panel dock](docs/screenshots/genz-desktop-launch.png)
+
+*Compare the housing survey with earnings and employment figures on the same canvas.*
+
 ## Try it
 
 Download the repository ZIP and extract it, or clone it with Git. Open [dist/index.html](dist/index.html) from the extracted folder in a modern browser. Switch between **AI in 2027**, **Gen Z at work** and **JEPA**. These are saved research examples with a December 2026 cutoff. Treat forecasts as conditional and check the sources before reuse.
@@ -11,6 +15,44 @@ Download the repository ZIP and extract it, or clone it with Git. Open [dist/ind
 - Drag a corner to reveal more detail. Double-click the title to expand or restore a panel.
 - Scroll to pan. Choose **Read** to scroll within a panel and **Done** or Escape to return. Use the stacked layout on a phone.
 - **Compile report** respects included panels, selected data and current depth. Use **Print / Save PDF** for a reading copy. Notes and layouts stay in browser storage. Use a fresh report ID when changing topics.
+
+## Inside the reports
+
+<details>
+<summary>Compare survey responses in a compiled report</summary>
+
+![Table of Gen Z and millennial career preferences with question wording, numbered citations and sample sizes](docs/screenshots/genz-desktop-compiled.png)
+
+*The question column separates a primary career goal from longer-term interest in management.*
+
+</details>
+
+<details>
+<summary>Read the equations behind JEPA</summary>
+
+![JEPA prediction loss, two model-specific distance equations and the teacher update, each with a plain-language explanation](docs/screenshots/jepa-compiled-objectives.png)
+
+*Compare how I-JEPA and V-JEPA 2 measure prediction error, then follow the citations to the papers.*
+
+</details>
+
+<details>
+<summary>Follow an implementation walkthrough</summary>
+
+![V-JEPA feature extraction and training pseudocode with a notebook link and numbered references](docs/screenshots/jepa-compiled-implementation.png)
+
+*Check the input settings alongside the pseudocode before trying the linked notebook.*
+
+</details>
+
+<details>
+<summary>Read on a phone</summary>
+
+![Narrow screen showing the JEPA objective above the implementation walkthrough in a single column](docs/screenshots/jepa-mobile-390-math.png)
+
+*The equation, explanation and citations stay together as the report stacks vertically.*
+
+</details>
 
 ## Build your own
 
