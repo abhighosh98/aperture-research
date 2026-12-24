@@ -1,39 +1,42 @@
 # Aperture Research · V5
 
-Explore a research question on a canvas. Resize a panel to go from a headline to a sourced explanation. Compile the panels you want to keep and print the result as a report.
+**Turn a wall of text into an infinite whiteboard.** Put a chart beside the claim you want to check. Expand it to see the evidence, then build a report from the panels you keep.
 
-A person or research agent gathers and verifies the evidence. Aperture selects components from structured evidence and renders a static site locally. No API key, service, package installation or model is required for rendering.
+![Aperture opens with movable panels for media, charts and cited findings above a dock](docs/screenshots/ai-canvas.png)
 
-![Gen Z at work canvas with a housing survey chart, headline figures, source links and a panel dock](docs/screenshots/genz-desktop-launch.png)
+## Explore the board
 
-*Compare the housing survey with earnings and employment figures on the same canvas.*
+**Give the whiteboard the full window.** Choose **Focus canvas** to hide the introduction. Scroll to pan, pinch or use Ctrl/⌘ + scroll to zoom, and choose **Fit all** to bring every open panel back into view.
+
+![Focus mode at 63% zoom with the open panels fitted into one view](docs/screenshots/ai-overview.png)
+
+**Move the evidence side by side.** Drag a panel by its title. Here the chart from the upper right has moved to the left and shrunk to a single figure, 61.0%, with its source.
+
+![A compact 61.0% headline sits beside two bar charts and a panel of related findings](docs/screenshots/ai-arrange.png)
+
+**Resize to read deeper.** Drag the corner of that same panel. The headline opens into a trend line, a survey note and six cited explanations. Compact it again when you only need the number.
+
+![The expanded panel shows the trend behind 61.0%, sampling limits, a data table control and source links](docs/screenshots/ai-depth.png)
+
+## Choose what goes into the report
+
+**Keep three panels, set aside five.** Minimize panels to the dock, then use the arrow in each remaining title bar to set its reading depth. Here we choose **Deep reading** for one chart and leave the other two at launch size.
+
+![Three charts remain on the whiteboard with the reading size menu open on the first chart](docs/screenshots/ai-select.png)
+
+**Compile your selection.** Choose **Compile report**. The result shows “3 of 8 panels included” and keeps the first chart at **Deep reading**. Use **Back to canvas** to revise the selection or **Print / Save PDF** to keep a copy.
+
+![Compiled report with three included sections, a cited executive summary and the first chart at Deep reading](docs/screenshots/ai-report.png)
 
 ## Try it
+
+A person or research agent gathers and verifies the evidence. Aperture selects components from structured evidence and renders a static site locally. No API key, service, package installation or model is required for rendering.
 
 Download the repository ZIP and extract it, or clone it with Git. Open [dist/index.html](dist/index.html) from the extracted folder in a modern browser. Switch between **AI in 2027**, **Gen Z at work** and **JEPA**. These are saved research examples with a December 2026 cutoff. Treat forecasts as conditional and check the sources before reuse.
 
 - Drag a corner to reveal more detail. Double-click the title to expand or restore a panel.
 - Scroll to pan. Choose **Read** to scroll within a panel and **Done** or Escape to return. Use the stacked layout on a phone.
 - **Compile report** respects included panels, selected data and current depth. Use **Print / Save PDF** for a reading copy. Notes and layouts stay in browser storage. Use a fresh report ID when changing topics.
-
-## Inside the reports
-
-![Expanded JEPA graph showing the context encoder, predictor, teacher updates and target encoder](docs/screenshots/jepa-desktop-depth.png)
-
-*Expand the graph to trace how JEPA builds a target. Select a node to inspect its sources.*
-
-![Table of Gen Z and millennial career preferences with question wording, numbered citations and sample sizes](docs/screenshots/genz-desktop-compiled.png)
-
-*The compiled report keeps survey wording, sample sizes and citations beside the comparison.*
-
-| Equations | Implementation |
-| --- | --- |
-| ![JEPA prediction loss, two model-specific distance equations and the teacher update, each with a plain-language explanation](docs/screenshots/jepa-compiled-objectives.png) | ![V-JEPA feature extraction and training pseudocode with a notebook link and numbered references](docs/screenshots/jepa-compiled-implementation.png) |
-| Compare two prediction losses with plain-language explanations. | Follow the pseudocode and check the linked notebook. |
-
-![Narrow screen showing the JEPA objective above the implementation walkthrough in a single column](docs/screenshots/jepa-mobile-390-math.png)
-
-*On a phone, the equation, explanation and citations stay together in one column.*
 
 ## Build your own
 
