@@ -72,13 +72,16 @@ function place(win) {
 }
 
 function tierFor(win) {
+  return tiers[Math.min(depthRank[geometryTier(win)], win.panel.maxDepth ?? 5)];
+}
+
+function geometryTier(win) {
   const state = layout[win.id];
   if (isList()) {
-    const width = stage.clientWidth || innerWidth - 24;
     const h = state.height;
-    if (width < 253 || h < 177) return 'xs';
-    if (width < 280 || h < 260) return 's';
-    if (width < 310 || h < 445) return 'm';
+    if (h < 177) return 'xs';
+    if (h < 260) return 's';
+    if (h < 445) return 'm';
     if (h < 550) return 'l';
     return h < 720 ? 'xl' : 'xxl';
   }
@@ -94,7 +97,25 @@ const mediaObserver = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.intersectionRatio < .18) entry.target.pause();
 }, {threshold: [0, .18]});
 
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-embed]');
+  if (!button || !safeEmbed(button.dataset.embed)) return;
+  const frame = document.createElement('iframe');
+  frame.title = button.parentElement.querySelector('p').textContent;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.sandbox = 'allow-scripts allow-same-origin allow-presentation';
+  frame.allow = "autoplay 'none'; fullscreen";
+  frame.src = button.dataset.embed;
+  button.hidden = true;
+  button.after(frame);
+  frame.focus();
+});
+
 function pauseMedia(root, remove = false) {
+  for (const frame of root.querySelectorAll('.external-media iframe')) {
+    frame.previousElementSibling.hidden = false;
+    frame.remove();
+  }
   for (const video of root.querySelectorAll('video')) {
     video.pause();
     if (remove) mediaObserver.unobserve(video);
@@ -105,6 +126,10 @@ function paint(win, force = false) {
   const tier = tierFor(win);
   win.move.setAttribute('aria-keyshortcuts', 'Enter Space ArrowUp ArrowDown ArrowLeft ArrowRight');
   win.sizes.title = 'Reading size · ' + depthNames[tier];
+  const maximum = win.panel.maxDepth ?? 5;
+  win.sizes.textContent = depthRank[tier] + '/' + maximum + ' ▾';
+  win.sizes.setAttribute('aria-label', win.sizes.title + ' for ' + win.panel.title +
+    ', level ' + depthRank[tier] + ' of ' + maximum + '. Choose depth');
   if (win.el.dataset.tier === tier && !force) return;
   win.el.dataset.tier = tier;
   if (win.el.hidden) { win.dirty = true; return; }
@@ -113,7 +138,14 @@ function paint(win, force = false) {
   const videoState = new Map([...win.body.querySelectorAll('video')].map(video => [video.getAttribute('src'), video]));
   const selectFocused = document.activeElement?.matches('select') && win.body.contains(document.activeElement);
   const next = document.createElement('template');
-  next.innerHTML = buildPanel(report, win.panel, layout[win.id].choice, tier).html;
+  const sourceIds = report.generated && win.panel.kind === 'sources' ? visibleSources(openWindows()) : undefined;
+  const rendered = buildPanel(report, win.panel, layout[win.id].choice, tier, {sourceIds});
+  next.innerHTML = rendered.html;
+  if (report.generated && win.panel.kind !== 'sources') {
+    win.citations = rendered.citations;
+    const register = windows.get('references');
+    if (register && !register.el.hidden) paint(register,true);
+  }
   for (const video of next.content.querySelectorAll('video')) {
     const previous = videoState.get(video.getAttribute('src'));
     if (previous) {
@@ -425,7 +457,7 @@ function changeGeometry(win, resize, base, dx, dy) {
   } else {
     state.rect = [x + dx, y + dy, width, height];
   }
-  state[isList() ? 'listToggled' : 'toggled'] = false;
+  if (resize) state[isList() ? 'listToggled' : 'toggled'] = false;
   updateGeometry(win);
 }
 
@@ -485,23 +517,28 @@ function preset(win, size) {
   const state = layout[win.id];
   const {panel} = win;
   const dimensions = {
-    compact: [255, 174, 174], launch: [panel.rect[2], panel.rect[3], panel.mobileHeight],
+    headline: [255, 174, 174], compact: [345, 230, 225], standard: [552,348,390],
+    context: [740,490,490], launch: [panel.rect[2], panel.rect[3], panel.mobileHeight],
     deep: [clamp(stage.clientWidth - 55, 870, 1010), clamp(stage.clientHeight - 24, 566, 690), 620],
     full: [1140, 800, 790]
   };
-  const [w, h, mobileH] = dimensions[size];
+  const toggle = isList() ? 'listToggled' : 'toggled';
+  const expanded = size === 'deep' || size === 'full';
+  if (expanded && !state[toggle]) state[toggle] = [...state.rect.slice(2),state.height];
+  const [w, h, mobileH] = size === 'restore' ?
+    (Array.isArray(state[toggle]) ? state[toggle] : dimensions.launch) : dimensions[size];
   if (isList()) state.height = mobileH;
   else state.rect.splice(2, 2, w, h);
-  state[isList() ? 'listToggled' : 'toggled'] = size === 'deep' || size === 'full';
+  if (!expanded) state[toggle] = false;
   updateGeometry(win);
 }
 
 function toggleSize(win) {
-  const result = layout[win.id][isList() ? 'listToggled' : 'toggled'] ? 'launch' : 'deep';
+  const result = layout[win.id][isList() ? 'listToggled' : 'toggled'] ? 'restore' : 'full';
   bring(win);
   preset(win, result);
   saveLayout();
-  revealWindow(win, result === 'deep');
+  revealWindow(win, result === 'full');
 }
 
 function touchTitle(event, win) {
@@ -524,6 +561,12 @@ function openMenu(win) {
   menuWin = win;
   win.sizes.setAttribute('aria-expanded', 'true');
   menu.hidden = false;
+  const maximum = win.panel.maxDepth ?? 5;
+  for (const [rank,button] of [...menu.querySelectorAll('button')].slice(0,6).entries()) {
+    button.hidden = rank > maximum && rank < 5;
+    if (rank === 5) button.textContent = maximum < 5 ? 'All verified detail' : 'Full evidence';
+  }
+  $('button[data-size="restore"]',menu).disabled = !layout[win.id][isList() ? 'listToggled' : 'toggled'];
   const rect = win.sizes.getBoundingClientRect();
   menu.style.left = clamp(rect.right - menu.offsetWidth, 8, innerWidth - menu.offsetWidth - 8) + 'px';
   menu.style.top = clamp(rect.bottom + 5, 8, innerHeight - menu.offsetHeight - 8) + 'px';
@@ -549,7 +592,7 @@ $('#size-menu').addEventListener('click', event => {
   revealWindow(win, ['full', 'deep'].includes(button.dataset.size));
 });
 $('#size-menu').addEventListener('keydown', event => {
-  const buttons = [...$('#size-menu').querySelectorAll('button')];
+  const buttons = [...$('#size-menu').querySelectorAll('button:enabled:not([hidden])')];
   const index = buttons.indexOf(document.activeElement);
   if (event.key === 'Escape' || event.key === 'Tab') {
     if (event.key === 'Escape') event.preventDefault();
@@ -665,6 +708,11 @@ function createWindow(panel) {
   place(win);
 }
 
+// Collect only links emitted by the current choice at the effective tier.
+function visibleSources(sections) {
+  return new Set(sections.flatMap(section => [...(section.citations ?? [])]));
+}
+
 function refresh() {
   for (const win of windows.values()) {
     const hidden = layout[win.id].docked;
@@ -672,7 +720,7 @@ function refresh() {
     if (hidden && !win.el.hidden) pauseMedia(win.body);
     win.el.hidden = hidden;
     win.dock.setAttribute('aria-expanded', String(!hidden));
-    if (!hidden) paint(win, win.dirty || !win.body.firstElementChild);
+    if (!hidden) paint(win, win.dirty || !win.body.firstElementChild || (report.generated && win.panel.kind === 'sources'));
   }
   const any = openWindows().length > 0;
   for (const id of ['#expand-all', '#compact-all', '#dock-all', '#fit']) $(id).disabled = !any;
@@ -745,8 +793,8 @@ function syncControls() {
   $('#mode').textContent = list ? 'Canvas view' : 'Stacked view';
   $('#camera-tools').hidden = list;
   $('#workspace-help').textContent = list ?
-    'Double-tap a title to change reading size. Drag a corner to adjust height.' :
-    'Drag titles to move and corners to resize. Double-click a title for deep reading. Scroll to pan, click a panel to read, and pinch or Ctrl + scroll to zoom.';
+    'Tap the level to choose depth. Double-tap a title for full evidence or restore. Drag a corner to adjust height.' :
+    'Drag titles to move and corners to resize. Choose a level or double-click a title for full evidence or restore. Scroll to pan, click a panel to read, and pinch or Ctrl + scroll to zoom.';
   for (const win of windows.values()) updateGeometry(win);
   paintCamera();
 }
@@ -864,12 +912,20 @@ function renderReading() {
   const sections = included.map(win => ({
     win, tier: layout[win.id].docked ? 'xs' : tierFor(win), choice: layout[win.id].choice
   }));
+  // Render evidence first. A docked headline included on request can have
+  // different citations from the last canvas view of the same panel.
+  if (report.generated) for (const section of sections) {
+    if (section.win.panel.kind === 'sources') continue;
+    const result = buildPanel(report,section.win.panel,section.choice,section.tier,{cite:linkCites,reading:true});
+    section.citations = result.citations;
+    section.html = result.html;
+  }
   setMarkup($('#executive'), renderExecutive(report, sections, linkCites));
   setMarkup($('#reading-nav'), sections.map(({win}) =>
     '<a href="#reading-panel-' + win.id + '">' + escape(win.panel.title) + '</a>').join(''));
   const container = $('#reading-sections');
   const kept = new Set();
-  sections.forEach(({win, tier, choice}, index) => {
+  sections.forEach(({win, tier, choice, html:payload}, index) => {
     const id = 'reading-panel-' + win.id;
     let article = document.getElementById(id);
     if (!article) {
@@ -880,7 +936,9 @@ function renderReading() {
       article.dataset.panel = win.id;
     }
     const selected = document.activeElement?.matches('select') && article.contains(document.activeElement);
-    const {html} = buildPanel(report, win.panel, choice, tier, {cite: linkCites, reading: true});
+    const html = payload ?? buildPanel(report, win.panel, choice, tier, {
+      cite:linkCites, reading:true, sourceIds:report.generated ? visibleSources(sections) : undefined
+    }).html;
     setMarkup(article, '<header><h2>' + escape(win.panel.title) + '</h2><span class="depth-label">' +
       depthNames[tier] + '</span></header><div class="reading-payload">' + html + '</div>');
     article.dataset.tier = tier;
@@ -938,8 +996,8 @@ $('#mode').addEventListener('click', () => {
   syncControls();
   if (!isList() && !read('localStorage', key('camera'))) fitAll(false);
 });
-$('#expand-all').addEventListener('click', () => bulkChange('deep'));
-$('#compact-all').addEventListener('click', () => bulkChange('compact'));
+$('#expand-all').addEventListener('click', () => bulkChange('full'));
+$('#compact-all').addEventListener('click', () => bulkChange('headline'));
 $('#dock-all').addEventListener('click', () => bulkChange('dock'));
 $('#restore-all').addEventListener('click', restoreBulk);
 $('#reset').addEventListener('click', () => {

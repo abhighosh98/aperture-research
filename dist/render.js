@@ -110,14 +110,21 @@ function seriesChart(chart) {
     formatValue(last.value, chart) + '</text></svg>';
 }
 
+function claimSources(item,rank) {
+  const field = rank === 0 ? 'keySources' : rank === 1 ? 'summarySources' : 'primarySources';
+  return item[field] ?? item.sources;
+}
+
 function chartContent(ctx) {
   const {items, item: chart, rank, cite, report} = ctx;
   const point = kpiPoint(chart);
   const selector = chooser(items, chart, 'Choose dataset');
   const label = headlineLabel(chart, point);
-  if (!rank) return kpi(formatValue(point.value, chart), label, cite(chart.sources)) +
+  if (!rank) return kpi(formatValue(point.value, chart), label, cite(claimSources(chart,rank))) +
     (selector ? '<div class="media-select">' + selector + '</div>' : '');
   const context = escape(chart.period) + ' · ' + escape(chart.denominator) + ' · ' + escape(chart.unit);
+  if (report.generated && rank === 1) return kpi(formatValue(point.value,chart),label,cite(claimSources(chart,rank))) +
+    '<p class="compact-line">' + context + '</p>';
   const plot = rank === 1 ? dataTable(chart) : rank >= 3 && chart.series ? seriesChart(chart) : bars(chart, rank >= 3);
   const data = chart.series ? {...chart, points: chart.series} : chart;
   const method = rank >= 3 ? '<p>' + escape(chart.caveat) + '</p><details><summary>Full data table</summary>' +
@@ -125,33 +132,36 @@ function chartContent(ctx) {
     (rank === 1 ? '' : dataTable(chart)) + '<p>' + escape(chart.caveat) + '</p></details>';
   return '<div class="chart-heading"><div><h3>' + escape(chart.title) + '</h3><p class="sub">' + context +
     '</p></div>' + selector + '</div><div class="plot-body">' + plot + '</div><div class="method' +
-    (rank >= 3 ? ' open-method' : '') + '"><p class="sub">' + cite(chart.sources) + '</p>' + method + '</div>' +
+    (rank >= 3 ? ' open-method' : '') + '"><p class="sub">' + cite(claimSources(chart,rank)) + '</p>' + method + '</div>' +
     renderBlocks(report.depth.chart[chart.id], rank, cite);
 }
 
 function factsContent(ctx) {
   const {items, rank, cite, report} = ctx;
   const first = items[0];
-  if (!rank) return kpi(first.value, first.label, cite(first.sources));
+  if (!rank) return kpi(first.value, first.label, cite(claimSources(first,rank)));
+  if (report.generated && rank === 1) return '<div class="compact-line"><p>' + escape(first.summary) + '</p>' + cite(claimSources(first,rank)) + '</div>';
   return '<div class="facts-grid' + (rank >= 3 ? ' deep' : '') + '">' + items.map(fact =>
     '<article><strong>' + escape(fact.value) + '</strong><h3>' + escape(fact.label) + '</h3>' +
-    (rank >= 3 ? '<p class="detail-copy">' + escape(fact.detail) + '</p>' :
+    (report.generated || rank >= 3 ? '<p class="detail-copy">' + escape(fact.detail) + '</p>' :
       '<details><summary>Evidence and context</summary><p>' + escape(fact.detail) + '</p></details>') +
-    '<small>' + cite(fact.sources) + '</small>' + report.depth.facts[fact.id].filter(item => item.at <= rank)
+    '<small>' + cite(claimSources(fact,rank)) + '</small>' + report.depth.facts[fact.id].filter(item => item.at <= rank)
       .map(item => renderBlock(item, cite, 'h4')).join('') + '</article>'
   ).join('') + '</div>';
 }
 
 function outlookContent(ctx) {
   const {item, items, rank, cite, report} = ctx;
+  if (report.generated && rank < 2) return '<div class="compact-line"><p>' +
+    escape(rank ? item.summary : item.key) + '</p>' + cite(claimSources(item,rank)) + '</div>';
   const heading = '<div class="chart-heading"><div><h3>' + escape(item.title) + '</h3><p class="sub">' +
-    escape(item.summary) + '</p></div>' + chooser(items, item, 'Choose outlook') + '</div>';
+    escape(item.summary) + (report.generated ? ' ' + cite(item.summarySources ?? item.sources) : '') + '</p></div>' + chooser(items, item, 'Choose outlook') + '</div>';
   if (!rank) return heading + '<div class="compact-line"><strong>' + escape(item.sections[0].label) + '</strong></div>';
   return heading + '<div class="outlook">' + item.sections.map(section =>
     '<details' + (rank >= 2 ? ' open' : '') + '><summary>' + escape(section.label) +
     '</summary><p>' + escape(section.text) + '</p><small>' + cite(section.sources) + '</small></details>'
   ).join('') + '</div>' + renderBlocks(report.depth.outlook[item.id], rank, cite) +
-    renderTimeline(report.depth.timeline, rank, cite);
+    (report.generated ? '' : renderTimeline(report.depth.timeline, rank, cite));
 }
 
 function sourcesContent(ctx) {
@@ -169,6 +179,24 @@ function sourcesContent(ctx) {
 
 function mediaContent(ctx) {
   const {items, item: selected, rank, cite, report} = ctx;
+  if (report.generated) {
+    const item = selected;
+    const intro = chooser(items,item,'Choose media') + '<div class="compact-line"><p>' + escape(rank ? item.description : item.key) +
+      '</p>' + cite(claimSources(item,Math.min(1,rank))) + '</div>';
+    if (rank < 2) return intro;
+    const player = item.kind === 'embed'
+      ? '<button type="button" data-embed="' + escape(item.source) + '">Load external player</button><p>' +
+        externalLink(item.source,'Open player online') + '</p>'
+      : '<div class="screen">' + (item.kind === 'image'
+        ? '<img src="' + escape(item.poster) + '" alt="' + escape(item.alt) + '">'
+        : '<video controls muted playsinline preload="none" poster="' + escape(item.poster) +
+          '" src="' + escape(item.file) + '" aria-label="' + escape(item.alt) + '"></video>') +
+        '</div><p>' + escape(item.changes) + '</p>';
+    return intro + '<div class="external-media"><p>' + escape(item.alt) + '</p>' + player +
+      '<p>' + escape(item.credit) + ' · ' + escape(item.license) +
+      (item.primarySources ? ' ' + cite(item.primarySources) : '') + '</p></div>' +
+      renderBlocks(report.depth.media[item.id],rank,cite);
+  }
   const selector = chooser(items, selected, 'Choose media');
   if (!rank) return '<div class="compact-line"><h3>' + escape(selected.title) + '</h3><p>' +
     escape(selected.description) + '</p></div>' + (selector ? '<div class="media-select">' + selector + '</div>' : '');
@@ -197,16 +225,25 @@ const panelRenderers = {chart:chartContent, facts:factsContent, outlook:outlookC
 
 function buildPanel(report, panel, choice, tier, options = {}) {
   const kind = panel.kind;
-  const items = panel.refs.map(id => report.items[kind].get(id));
+  const items = panel.refs.filter(id => !options.sourceIds || options.sourceIds.has(id)).map(id => report.items[kind].get(id));
+  if (kind === 'sources' && !items.length) return {html:'<p class="depth-end">Open a panel to see its sources.</p>'};
   const item = items.find(item => item.id === choice) || items[0];
-  const rank = depthRank[tier];
-  const cite = options.cite || (ids => sourceLinks(report, ids));
+  const rank = Math.min(depthRank[tier],panel.maxDepth ?? 5);
+  const link = options.cite || (ids => sourceLinks(report, ids));
+  const citations = new Set();
+  const cite = ids => {
+    for (const id of ids) citations.add(id);
+    return link(ids);
+  };
   const content = ApertureCatalog.nativeKinds.includes(kind)
     ? ApertureComponents.render(item, rank, cite, options.reading)
     : panelRenderers[kind]({report, panel, items, item, rank, cite, reading: options.reading});
   const html = content +
-    (rank === 5 ? '<p class="depth-end">All available evidence shown for this panel.</p>' : '');
-  return {html};
+    (panel.maxDepth < 5 && rank === panel.maxDepth ?
+      '<p class="depth-end">All verified detail shown. ' + escape(panel.limitedReason) +
+      (kind === 'sources' ? '' : ' ' + cite(item.limitSources ?? item.sources)) + '</p>' :
+      rank === 5 ? '<p class="depth-end">All available evidence shown for this panel.</p>' : '');
+  return {html,citations};
 }
 
 function renderExecutive(report, sections, cite) {
@@ -216,31 +253,33 @@ function renderExecutive(report, sections, cite) {
   const forecasts = sections.find(section => section.win.panel.kind === 'outlook');
   const charts = sections.filter(section => section.win.panel.kind === 'chart');
   const facts = sections.find(section => section.win.panel.kind === 'facts');
-  const key = charts.slice(0, 3).map(({choice}) => {
+  const key = charts.slice(0, 3).map(({choice,tier}) => {
     const chart = report.items.chart.get(choice);
     const point = kpiPoint(chart);
     return '<b>' + formatValue(point.value, chart) + '</b> <span>' + escape(headlineLabel(chart, point)) +
-      '</span> ' + cite(chart.sources);
+      '</span> ' + cite(claimSources(chart,depthRank[tier]));
   });
   if (key.length < 2 && facts) {
     const fact = report.items.facts.get(facts.win.panel.refs[0]);
-    key.push('<b>' + escape(fact.value) + '</b> ' + escape(fact.label) + ' ' + cite(fact.sources));
+    key.push('<b>' + escape(fact.value) + '</b> ' + escape(fact.label) + ' ' + cite(claimSources(fact,depthRank[facts.tier])));
   }
-  const synthesis = report.synthesis.filter(rule => Object.entries(rule.needs).every(([id, rank]) =>
-    byId.has(id) && depthRank[byId.get(id).tier] >= rank && (!rule.choice || byId.get(id).choice === rule.choice)
+  const synthesis = report.synthesis.filter(rule =>
+    (!report.generated || rule.sources.every(source => Object.keys(rule.needs).some(id =>
+      byId.get(id)?.citations?.has(source)))) && Object.entries(rule.needs).every(([id, rank]) =>
+    byId.has(id) && depthRank[byId.get(id).tier] >= rank && (!rule.choice || !byId.get(id).win.panel.refs.includes(rule.choice) || byId.get(id).choice === rule.choice)
   )).map(rule => '<p>' + escape(rule.text) + ' <small>' + cite(rule.sources) + '</small></p>').join('');
   let forward = '';
-  if (forecasts) {
+  if (forecasts && !report.generated) {
     const outlook = report.items.outlook.get(forecasts.choice);
     const base = outlook.sections[0];
     forward = '<p><b>2027 conditional outlook.</b> ' + escape(depthRank[forecasts.tier] >= 2 ? base.text : base.label.split(' · ').at(-1)) +
       ' <small>' + (depthRank[forecasts.tier] >= 2 ? cite(base.sources) : '') + '</small></p>';
   }
   const multimedia = sections.find(section => section.win.panel.kind === 'media');
-  const fallback = multimedia ? '<p>' + escape(report.items.media.get(multimedia.choice).description) + '</p>' : '';
+  const fallback = multimedia && !report.generated ? '<p>' + escape(report.items.media.get(multimedia.choice).description) + '</p>' : '';
   return head + (key.length ? '<p>' + key.join(' <span aria-hidden="true">·</span> ') + '</p>' : fallback) +
     synthesis + forward + '<p class="sub">Evidence cutoff ' + escape(report.asOfLabel) +
-    (report.outlooks.length ? '. 2027 paths are conditional.' : '.') + '</p>';
+    (forecasts && !report.generated ? '. 2027 paths are conditional.' : '.') + '</p>';
 }
 
 function renderBibliography(report, cites) {

@@ -56,7 +56,7 @@
     <section id="reading" aria-labelledby="reading-title" hidden>
       <header class="reading-head"><div><div class="eyebrow">Saved evidence</div><h2 id="reading-title" tabindex="-1">Compiled report</h2></div><button id="print">Print / Save PDF</button></header>
       <p id="inclusion">Includes undocked panels at their current reading depth, wherever they are on the canvas.</p>
-      <div class="reading-options"><output id="included" aria-live="polite"></output><label><input type="checkbox" id="include-docked"> Include docked panels as compact</label></div>
+      <div class="reading-options"><output id="included" aria-live="polite"></output><label><input type="checkbox" id="include-docked"> Include docked headlines</label></div>
       <div id="executive"></div>
       <nav id="reading-nav" aria-label="Report contents"></nav>
       <div id="reading-sections"></div>
@@ -75,10 +75,14 @@
     </section>
   </template>
   <div id="size-menu" role="menu" aria-label="Reading size" hidden>
+    <button role="menuitem" data-size="headline">Headline</button>
     <button role="menuitem" data-size="compact">Compact</button>
-    <button role="menuitem" data-size="launch">Launch size</button>
+    <button role="menuitem" data-size="standard">Standard</button>
+    <button role="menuitem" data-size="context">Context</button>
     <button role="menuitem" data-size="deep">Deep reading</button>
     <button role="menuitem" data-size="full">Full evidence</button>
+    <button role="menuitem" data-size="launch">Launch size</button>
+    <button role="menuitem" data-size="restore">Restore previous size</button>
   </div>
 </body>
 </html>

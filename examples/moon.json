@@ -27,9 +27,37 @@
       ],
       "notes": [
         {
-          "at": 3,
-          "title": "Precision",
-          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "id": "note-4",
+          "at": 4,
+          "title": "Reference frame",
+          "text": "To compare the intervals, mark the Moon against the background stars in one sketch and against the Earth–Sun line in another.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Use the same starting phase in both sketches. Otherwise a change in the starting angle also changes the return time.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "What this explains",
+          "text": "The moving reference direction explains the sign of the difference. Geometry alone, without orbital speeds, does not give the delay in days.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "A useful check is to reverse the thought experiment. Following the stars fixes orbital position while the illuminated fraction can change.",
           "sources": [
             "nasa"
           ]
@@ -43,7 +71,17 @@
             "text": "Picture a new Moon. After one orbit relative to distant stars, Earth has advanced around the Sun. The Moon must travel a little farther before it lines up with the Sun again.",
             "sources": [
               "nasa"
-            ]
+            ],
+            "id": "primary"
+          },
+          {
+            "at": 3,
+            "type": "paragraph",
+            "text": "Try holding Earth fixed in the thought experiment. The direction to the Sun would stay fixed too, so the two finish lines would coincide.",
+            "sources": [
+              "nasa"
+            ],
+            "id": "mechanism"
           }
         ]
       }
@@ -65,9 +103,46 @@
       ],
       "notes": [
         {
+          "id": "note-3",
           "at": 3,
-          "title": "Precision",
-          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "title": "Reading the bars",
+          "text": "Starting the clocks together puts the stellar return first. The phase clock is still running at that point.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Scale",
+          "text": "Both bars begin at zero and cover one complete cycle. Their lengths compare elapsed Earth days, independent of calendar month boundaries.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "The axis extends to 32 days for visual space. Its endpoint is a plotting choice and has no physical meaning.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Planning observations",
+          "text": "For a specific observing date, consult a phase calendar. Repeating a rounded interval would accumulate timing error.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "A calendar built from the shorter interval would mark a phase return before the matching illumination occurs.",
           "sources": [
             "nasa"
           ]
@@ -96,14 +171,52 @@
       ],
       "notes": [
         {
+          "id": "note-3",
           "at": 3,
-          "title": "Precision",
-          "text": "NASA rounds both intervals to whole Earth days. Use an ephemeris for a particular date.",
+          "title": "Calculation",
+          "text": "The chart gives 29 days for the phase cycle and 27 for the stellar orbit. The displayed gap is 29 − 27.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Rounding",
+          "text": "Each operand has already lost its fractional part to rounding. Subtraction cannot recover that precision.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "The two-day estimate uses a difference in durations. Dividing the durations instead would give a dimensionless ratio.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Interpretation",
+          "text": "The gap describes two measurements of the same motion. It does not represent a pause in the lunar orbit.",
+          "sources": [
+            "nasa"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "For a precise delay, subtract intervals calculated from observations sharing the same start time.",
           "sources": [
             "nasa"
           ]
         }
-      ]
+      ],
+      "summary": "A phase cycle lasts longer than one orbit measured against the stars."
     }
   ]
 }

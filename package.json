@@ -8,6 +8,7 @@
   "scripts": {
     "lint": "node lint.mjs",
     "test": "node catalog-test.mjs && node test.mjs",
+    "test:browser": "node browser-test.mjs",
     "render": "node render.mjs"
   }
 }

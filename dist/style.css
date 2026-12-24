@@ -412,3 +412,9 @@ figcaption .credit {font-size:11px;overflow-wrap:anywhere}
   .annotation:has(#printed-note[hidden]) {display:none}
   #printed-note {white-space:pre-wrap}
 }
+
+.titlebar .sizes {width:54px;color:var(--accent);font:12px var(--tech)}
+#size-menu {max-height:calc(100dvh - 16px);overflow:auto}
+.external-media {padding:0 16px 14px;overflow-wrap:anywhere}
+.external-media iframe {width:100%;aspect-ratio:16/9;border:0}
+@media print {.external-media button,.external-media iframe {display:none}}
