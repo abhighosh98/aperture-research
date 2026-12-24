@@ -66,18 +66,20 @@ const ApertureComponents = (() => {
         : `<span ${attrs} aria-hidden="true">${content}</span>`;
     }).join('');
     const connectors = edges.map(edge => drawEdge(edge, graphPath(positions.get(edge.from), positions.get(edge.to), edge))).join('');
-    const relations = edges.map(edge => `<li><span>${esc(positions.get(edge.from).label)} → ${esc(positions.get(edge.to).label)}</span><small>${esc(edge.label)} · ${relationNames[edge.relation]}</small>${rank >= 4 ? cite(edge.sources) : ''}</li>`).join('');
+    const relations = edges.map(edge => `<li><span>${esc(positions.get(edge.from).label)} → ${esc(positions.get(edge.to).label)}</span><small>${esc(edge.label)} · ${relationNames[edge.relation]}</small>${cite(edge.sources)}</li>`).join('');
     const legend = [...new Set(edges.map(edge => edge.relation))].map(relation =>
       `<span><i class="catalog-key-${relation}" aria-hidden="true"></i>${relationNames[relation]}</span>`).join('');
     const roles = [...new Set(nodes.map(node => node.role))].map(role =>
       `<span><i class="catalog-role-${role}" aria-hidden="true"></i>${nodeNames[role]}</span>`).join('');
     const groupDetail = rank >= 4 && groups.length ? `<ul class="catalog-group-sources">${groups.map(group =>
       `<li>${esc(group.label)} ${cite(group.sources)}</li>`).join('')}</ul>` : '';
-    const details = rank >= 4 ? `<section class="catalog-node-notes"><h4>Node details</h4>${nodes.map(node =>
+    const nodeCitations = rank < Math.min(4,component.maxDepth ?? 5) ?
+      cite([...new Set(nodes.flatMap(node => node.sources))]) : '';
+    const details = rank >= Math.min(4,component.maxDepth ?? 5) ? `<section class="catalog-node-notes"><h4>Node details</h4>${nodes.map(node =>
       `<details data-node-note="${esc(node.id)}"${compiled ? ' open' : ''}><summary>${esc(node.label)} <span>${nodeNames[node.role]}</span></summary><p>${esc(node.detail)}</p>${cite(node.sources)}</details>`).join('')}</section>` : '';
-    const relationships = `<details class="catalog-connections"${compiled ? ' open' : ''}><summary>Diagram in words</summary><p>${esc(alternative)}</p><ul>${relations}</ul></details>`;
+    const relationships = `<details class="catalog-connections"${compiled || rank >= 5 ? ' open' : ''}><summary>Diagram in words</summary>${rank >= (component.maxDepth ?? 5) ? `<p>${esc(alternative)}</p>` : ''}<ul>${relations}</ul></details>`;
     const printScale = Math.min(1, 620 / width).toFixed(3);
-    return `<div class="catalog-graph catalog-graph-${component.kind}"><div class="catalog-graph-scroll" tabindex="0" role="region" aria-label="${esc(component.title)} diagram, scroll for more"><div class="catalog-graph-board" style="width:${width}px;height:${height}px;--catalog-print-scale:${printScale}">${lanes}<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">${connectors}</svg>${cards}</div></div><div class="catalog-legend" aria-label="Relationship legend">${legend}</div>${rank >= 3 ? `<div class="catalog-legend" aria-label="Node legend">${roles}</div>` : ''}${relationships}${groupDetail}${details}</div>`;
+    return `<div class="catalog-graph catalog-graph-${component.kind}"><div class="catalog-graph-scroll" tabindex="0" role="region" aria-label="${esc(component.title)} diagram, scroll for more"><div class="catalog-graph-board" style="width:${width}px;height:${height}px;--catalog-print-scale:${printScale}">${lanes}<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">${connectors}</svg>${cards}</div></div><div class="catalog-legend" aria-label="Relationship legend">${legend}</div>${rank >= 3 ? `<div class="catalog-legend" aria-label="Node legend">${roles}</div>` : ''}${nodeCitations}${relationships}${groupDetail}${details}</div>`;
   }
 
   const mathTags = {identifier:'mi', number:'mn', operator:'mo', label:'mtext', row:'mrow', sub:'msub', sup:'msup',
@@ -110,22 +112,23 @@ const ApertureComponents = (() => {
   function sequence(component, rank, cite) {
     return `<ol class="catalog-sequence catalog-${component.kind}">${component.data.entries.map(entry => {
       const date = component.kind === 'timeline' ? `<div class="catalog-date"><time datetime="${esc(entry.date)}">${dateFormat.format(new Date(entry.date))}</time> · ${esc(entry.status)}</div>` : '';
-      return `<li>${date}<h4>${esc(entry.label)}</h4>${rank >= 3 ? `<p>${esc(entry.detail)}</p>` : ''}${cite(entry.sources)}</li>`;
+      return `<li>${date}<h4>${esc(entry.label)}</h4>${rank >= Math.min(3,component.maxDepth ?? 5) ? `<p>${esc(entry.detail)}</p>` : ''}${cite(entry.sources)}</li>`;
     }).join('')}</ol>`;
   }
   function matrix(component, rank, cite) {
     const {columns, rows} = component.data;
     return `<div class="catalog-table-scroll" role="region" tabindex="0" aria-label="${esc(component.title)} table, scroll for more"><table class="catalog-matrix"><caption>${esc(component.title)}</caption><thead><tr><th scope="col">Option</th>${columns.map(column => `<th scope="col">${esc(column.label)}${column.unit ? ` (${esc(column.unit)})` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(row =>
-      `<tr><th scope="row">${esc(row.label)}${cite(row.sources)}${rank >= 4 && row.note ? `<small>${esc(row.note)}</small>` : ''}</th>${columns.map(column => `<td>${esc(row.cells[column.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      `<tr><th scope="row">${esc(row.label)}${cite(row.sources)}${rank >= Math.min(4,component.maxDepth ?? 5) && row.note ? `<small>${esc(row.note)}</small>` : ''}</th>${columns.map(column => `<td>${esc(row.cells[column.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   const renderers = {architecture:graph, flow:graph, math, code:blocks, text:blocks, timeline:sequence, checklist:sequence, matrix};
 
   function render(component, rank, cite, compiled = false) {
     const view = ApertureCatalog.visible(component, rank);
-    const intro = `<p class="catalog-key">${esc(component.key)}</p><p class="catalog-summary">${esc(component.summary)}</p>`;
+    const intro = rank === 0 ? `<p class="catalog-key">${esc(component.key)}</p>`
+      : `<p class="catalog-summary">${esc(component.summary)}</p>`;
     const compactFormula = component.kind === 'math' && rank === 1 ? formula(component.data.equations.find(item => item.at === 2), cite, true) : '';
     const content = rank >= 2 ? renderers[component.kind](view, rank, cite, compiled) : compactFormula;
-    return `<div class="catalog-panel" data-component-id="${esc(component.id)}" data-component-rank="${rank}">${intro}${content}${notes(view, cite)}${cite(component.sources.slice(0, 2))}</div>`;
+    return `<div class="catalog-panel" data-component-id="${esc(component.id)}" data-component-rank="${rank}">${intro}${content}${notes(view, cite)}${cite((rank ? component.summarySources : component.keySources) ?? component.sources)}</div>`;
   }
 
   function activate(event) {

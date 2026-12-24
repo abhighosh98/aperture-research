@@ -60,8 +60,8 @@ const ApertureCatalog = (() => {
     references(item.sources, new Set(panel.sources), `${path}.sources`);
   }
   function prose(items, panel, path) {
-    for (const note of list(items, 1, 14, path)) {
-      shape(note, ['at', 'title', 'text', 'sources'], [], path);
+    for (const note of list(items, panel.maxDepth <= 3 ? 0 : 1, 14, path)) {
+      shape(note, ['at', 'title', 'text', 'sources'], ['id'], path);
       descendant(note, panel, path);
       string(note.title, 100, path);
       string(note.text, 2200, path);
@@ -117,7 +117,7 @@ const ApertureCatalog = (() => {
     const core = [...nodes.values()].filter(node => node.at === 2);
     const coreEdges = [...edges.values()].filter(edge => edge.at === 2);
     assert(core.length >= 3 && core.length <= 5 && coreEdges.length >= 2 && coreEdges.length <= 5, `${path}.core path`);
-    assert([...nodes.values()].some(node => node.at >= 3) && [...edges.values()].some(edge => edge.at >= 3), `${path}.expanded path`);
+    assert(panel.maxDepth === 2 || [...nodes.values()].some(node => node.at >= 3) && [...edges.values()].some(edge => edge.at >= 3), `${path}.expanded path`);
     const connected = new Set([core[0].id]);
     for (const _ of core) {
       for (const edge of coreEdges) {
@@ -166,7 +166,7 @@ const ApertureCatalog = (() => {
   function validateText(panel, path, sourceIndex) {
     shape(panel.data, ['blocks'], [], path);
     for (const block of list(panel.data.blocks, 1, 24, path)) {
-      shape(block, ['type', 'at', 'sources'], ['title', 'text', 'items', 'links', 'language'], path);
+      shape(block, ['type', 'at', 'sources'], ['title', 'text', 'items', 'links', 'language', 'id'], path);
       descendant(block, panel, path);
       assert(['paragraph', 'list', 'code'].includes(block.type), `${path}.type`);
       if (block.title !== undefined) string(block.title, 110, path);
@@ -240,7 +240,7 @@ const ApertureCatalog = (() => {
 
   function validateComponent(panel, sourceIndex) {
     const path = `component.${panel?.id || '?'}`;
-    shape(panel, ['id', 'kind', 'title', 'key', 'summary', 'sources', 'data', 'notes'], [], path);
+    shape(panel, ['id', 'kind', 'title', 'key', 'summary', 'sources', 'data', 'notes'], ['maxDepth','limitedReason','keySources','summarySources','limitSources'], path);
     id(panel.id, path);
     assert(nativeKinds.includes(panel.kind), `${path}.kind`);
     string(panel.title, 105, path);
@@ -301,7 +301,7 @@ const ApertureCatalog = (() => {
     const reasons = {
       chart:'Numerical evidence has a stated unit, population and period.',
       facts:'Sourced headline findings establish the main evidence.',
-      media:'A licensed local visual adds context with attribution.',
+      media:'Attributed media adds context to the evidence.',
       outlook:'The scenario depends on stated assumptions and evidence.',
       sources:'The primary evidence needs traceable source records.'
     };
@@ -309,8 +309,8 @@ const ApertureCatalog = (() => {
     const available = new Map(report[index[panel.kind]].map(item => [item.id, item]));
     const references = panel.refs.flatMap(ref => {
       if (panel.kind === 'sources') return [ref];
-      if (panel.kind === 'outlook') return available.get(ref).sections.flatMap(section => section.sources);
-      if (panel.kind === 'media') return (report.depth?.media?.[ref] || []).flatMap(note => note.sources);
+      if (panel.kind === 'outlook') return available.get(ref).sources || available.get(ref).sections.flatMap(section => section.sources);
+      if (panel.kind === 'media') return available.get(ref).sources || (report.depth?.media?.[ref] || []).flatMap(note => note.sources);
       return available.get(ref).sources;
     });
     return {id:panel.id, kind:panel.kind, intent:panel.kind, reason:reasons[panel.kind], method:'inherited', sources:[...new Set(references)]};

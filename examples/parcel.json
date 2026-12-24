@@ -1,0 +1,1135 @@
+{
+  "id": "parcel-exercise",
+  "label": "Practice",
+  "title": "Where did the scans go?",
+  "dek": "Synthetic exercise with invented records and an inert example player ID. No live sources or media are required.",
+  "asOf": "2025-01-03",
+  "sources": [
+    {
+      "id": "ledger",
+      "title": "Fictional ledger and proposed procedure",
+      "publisher": "Training fixture",
+      "type": "Synthetic example",
+      "date": "3 Jan 2025",
+      "url": "https://example.org/ledger",
+      "note": "Illustration only. Jan 1 opening, Jan 2 intake of five North, three South and two blank scans, Jan 3 review. All designs and scenarios are hypothetical."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "scope",
+      "intent": "explanation",
+      "title": "Counting parcel scans",
+      "key": "Two scans lack a route.",
+      "summary": "In this fictional batch, route labels appear on eight of ten scan records.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "blocks": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "text": "The ledger lists five North records, three South records and two blanks.",
+            "type": "paragraph",
+            "id": "primary"
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "text": "A blank field prevents assignment to either lane. The original scan still belongs in the intake total.",
+            "type": "paragraph",
+            "id": "mechanism"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "Count records before grouping by lane to retain missing values in the denominator.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Use a separate category for missing routes. Discarding those events would change the sample from ten to eight.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Audit the blank records before estimating route demand. A missing label gives no evidence about the destination.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "Check the raw export for truncated fields before attributing the blanks to a scanner fault.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "intent": "dependencies",
+      "title": "Ledger structure",
+      "key": "A ledger feeds the count.",
+      "summary": "A scanner supplies rows to a store that feeds a route counter.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n0",
+            "col": 0,
+            "row": 0,
+            "label": "Scanner",
+            "role": "input",
+            "detail": "Captures one route field per event."
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n1",
+            "col": 1,
+            "row": 0,
+            "label": "Store",
+            "role": "module",
+            "detail": "Retains rows with null codes."
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n2",
+            "col": 2,
+            "row": 0,
+            "label": "Counter",
+            "role": "output",
+            "detail": "Reports nonempty codes by lane."
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n3",
+            "col": 0,
+            "row": 1,
+            "label": "Exception view",
+            "role": "output",
+            "detail": "Filters the store for blank entries."
+          },
+          {
+            "at": 4,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n4",
+            "col": 1,
+            "row": 1,
+            "label": "Audit export",
+            "role": "output",
+            "detail": "Pairs exception IDs with raw records."
+          },
+          {
+            "at": 5,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n5",
+            "col": 2,
+            "row": 1,
+            "label": "Archive",
+            "role": "output",
+            "detail": "Holds a snapshot for later reconciliation."
+          }
+        ],
+        "edges": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e1",
+            "from": "n0",
+            "to": "n1",
+            "label": "Writes rows",
+            "relation": "data"
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e2",
+            "from": "n1",
+            "to": "n2",
+            "label": "Groups routes",
+            "relation": "data"
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e3",
+            "from": "n1",
+            "to": "n3",
+            "label": "Selects nulls",
+            "relation": "data"
+          },
+          {
+            "at": 4,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e4",
+            "from": "n3",
+            "to": "n4",
+            "label": "Exports matching IDs",
+            "relation": "data"
+          },
+          {
+            "at": 5,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e5",
+            "from": "n4",
+            "to": "n5",
+            "label": "Saves snapshot",
+            "relation": "data"
+          }
+        ],
+        "groups": [],
+        "alternative": "Scanner leads to Store. Store leads to Counter. A second branch links Exception view, Audit export, Archive."
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "The exception view shares storage with the grouped counts. Summing across both outputs requires disjoint filters.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "A snapshot allows a later audit to distinguish corrections from changes to the original input.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "intent": "procedure",
+      "title": "Review workflow",
+      "key": "Unassigned records need review.",
+      "summary": "The proposed procedure counts labelled scans separately from exceptions.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n0",
+            "col": 0,
+            "row": 0,
+            "label": "Read batch",
+            "role": "start",
+            "detail": "Open the immutable batch export."
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n1",
+            "col": 1,
+            "row": 0,
+            "label": "Check label",
+            "role": "decision",
+            "detail": "Compare the route string with the two allowed labels."
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n2",
+            "col": 2,
+            "row": 0,
+            "label": "Count route",
+            "role": "end",
+            "detail": "Increment the named lane for a valid code."
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n3",
+            "col": 0,
+            "row": 1,
+            "label": "Flag blank",
+            "role": "step",
+            "detail": "Mark the record for manual reconciliation."
+          },
+          {
+            "at": 4,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n4",
+            "col": 1,
+            "row": 1,
+            "label": "Request review",
+            "role": "step",
+            "detail": "Ask the operator for the source slip."
+          },
+          {
+            "at": 5,
+            "sources": [
+              "ledger"
+            ],
+            "id": "n5",
+            "col": 2,
+            "row": 1,
+            "label": "Defer",
+            "role": "end",
+            "detail": "Leave unresolved scans outside both lanes."
+          }
+        ],
+        "edges": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e1",
+            "from": "n0",
+            "to": "n1",
+            "label": "Inspect field",
+            "relation": "next"
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e2",
+            "from": "n1",
+            "to": "n2",
+            "label": "Recognized",
+            "relation": "next"
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e3",
+            "from": "n1",
+            "to": "n3",
+            "label": "Missing",
+            "relation": "next"
+          },
+          {
+            "at": 4,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e4",
+            "from": "n3",
+            "to": "n4",
+            "label": "Send ID",
+            "relation": "next"
+          },
+          {
+            "at": 5,
+            "sources": [
+              "ledger"
+            ],
+            "id": "e5",
+            "from": "n4",
+            "to": "n5",
+            "label": "No slip",
+            "relation": "next"
+          }
+        ],
+        "groups": [],
+        "alternative": "Read batch leads to Check label. Check label leads to Count route. A second branch links Flag blank, Request review, Defer."
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "The branch tests label presence. An apparently valid but incorrect route would escape detection.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Keep the unresolved queue visible so that pending work is traceable across batches.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "intent": "formalism",
+      "title": "Coverage formula",
+      "key": "Coverage is a fraction.",
+      "summary": "Divide the number of labelled rows by total intake.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "equations": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "fraction",
+            "label": "Label coverage",
+            "plain": "L divided by N",
+            "expression": {
+              "type": "frac",
+              "children": [
+                {
+                  "type": "identifier",
+                  "value": "L"
+                },
+                {
+                  "type": "identifier",
+                  "value": "N"
+                }
+              ]
+            }
+          }
+        ],
+        "symbols": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "symbol": "L",
+            "detail": "Rows assigned to a known lane."
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "symbol": "N",
+            "detail": "All scans in the frozen batch, including blanks."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "An empty batch has no defined fraction. Suppress it when intake is zero.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "A labelled row belongs in both the numerator and the denominator. Removing it only from the base could push the fraction above one.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "With eight labels in ten rows the coverage is 0.8. The fraction measures completeness and cannot establish accuracy.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "The complement is two tenths. Comparing this with the blank tally is an independent arithmetic check.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "intent": "implementation",
+      "title": "Reproduce the tally",
+      "key": "Count only known labels.",
+      "summary": "The sample algorithm accepts two literal route strings and skips nulls.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "blocks": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "text": "FOR each scan WITH a known route INCREMENT labelled",
+            "type": "code",
+            "language": "pseudocode",
+            "id": "primary"
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "text": "labelled = sum(r in (\"North\", \"South\") for r in routes)",
+            "type": "code",
+            "language": "python",
+            "id": "mechanism"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "This expression assumes the input strings are already normalized. Extra whitespace would change the count.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Membership tests use equality against each permitted string. Null values match neither member of the tuple.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Add a separate check for unexpected nonempty codes so that spelling errors stay distinguishable from blanks.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "A minimal test with one North row and one null should return one labelled event.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "intent": "chronology",
+      "title": "Simulated log",
+      "key": "Review follows intake.",
+      "summary": "The exercise separates collection from reconciliation across three dates.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "entries": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-0",
+            "label": "Batch opened",
+            "detail": "The simulation starts with an empty ledger.",
+            "date": "2025-01-01",
+            "status": "observed"
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-1",
+            "label": "Intake closed",
+            "detail": "Ten records enter the saved batch.",
+            "date": "2025-01-02",
+            "status": "observed"
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-2",
+            "label": "Review started",
+            "detail": "Two exception IDs enter a pending list.",
+            "date": "2025-01-03",
+            "status": "observed"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "The log records days only. It cannot measure elapsed processing hours.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "The gap between the first and last date spans two calendar boundaries, regardless of when each event happened.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "No completion event is recorded, so a turnaround estimate would require a later observation.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "Log a closing timestamp and a time zone in the next run to support elapsed-time comparisons.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "intent": "verification",
+      "title": "Audit checks",
+      "key": "Verify the subtotal.",
+      "summary": "Three checks cover input integrity, grouping and exception handling.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "entries": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-0",
+            "label": "Freeze intake",
+            "detail": "Save an unedited copy for the reviewer."
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-1",
+            "label": "Sum lanes",
+            "detail": "Check that the assigned subtotal equals eight."
+          },
+          {
+            "at": 3,
+            "sources": [
+              "ledger"
+            ],
+            "id": "item-2",
+            "label": "Inspect exceptions",
+            "detail": "Look for a slip corresponding to each blank."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "An equal subtotal can conceal offsetting errors between lanes. Compare each row with its slip.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Record the batch identifier on every worksheet to prevent an accidental comparison across exports.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Document unresolved differences before accepting the batch. A passed arithmetic check is insufficient for signoff.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "Escalate a missing slip separately from a mismatch on a slip that was found.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lanes",
+      "intent": "comparison",
+      "title": "Lane comparison",
+      "key": "North has more labelled scans.",
+      "summary": "Five scans carry a North label and three carry South.",
+      "sources": [
+        "ledger"
+      ],
+      "data": {
+        "columns": [
+          {
+            "id": "volume",
+            "label": "Assigned",
+            "at": 2,
+            "unit": "rows"
+          },
+          {
+            "id": "share",
+            "label": "Share of intake",
+            "at": 3,
+            "unit": "%"
+          }
+        ],
+        "rows": [
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "north",
+            "label": "North",
+            "cells": {
+              "volume": 5,
+              "share": 50
+            }
+          },
+          {
+            "at": 2,
+            "sources": [
+              "ledger"
+            ],
+            "id": "south",
+            "label": "South",
+            "cells": {
+              "volume": 3,
+              "share": 30
+            }
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "Lane shares use all ten events as their base. The unassigned portion explains why they sum to eighty percent.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Restricting the base to labelled rows changes the North share to five eighths and South to three eighths.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Even assigning both blanks to South would only produce a tie. This bound assumes existing labels remain unchanged.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "If each lane received one missing scan, the revised split would be six to four.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "split",
+      "title": "Label status",
+      "unit": "records",
+      "period": "2 January",
+      "denominator": "Ten scans",
+      "caveat": "A scan may refer to a parcel seen before.",
+      "max": 10,
+      "digits": 0,
+      "suffix": "",
+      "sources": [
+        "ledger"
+      ],
+      "points": [
+        {
+          "label": "Assigned",
+          "value": 8
+        },
+        {
+          "label": "Blank",
+          "value": 2
+        }
+      ],
+      "notes": [
+        {
+          "id": "note-3",
+          "at": 3,
+          "title": "Mechanism",
+          "text": "Combining both named lanes yields the assigned bar. The smaller bar tracks missing codes.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "A rescanned parcel creates another event. Unique parcels would require a separate identifier.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "The assigned group is four times the size of the blank group. This ratio compares events within one batch.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Use this split to size a record review queue. It cannot establish the number of affected customers.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "If the review requires one action per distinct parcel, deduplicate the exception list before allocating work.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "missing",
+      "value": "20%",
+      "label": "Blank rate",
+      "summary": "One scan in five has an empty route field.",
+      "detail": "Two missing codes divided by ten recorded events gives the unassigned share.",
+      "sources": [
+        "ledger"
+      ],
+      "notes": [
+        {
+          "id": "note-3",
+          "at": 3,
+          "title": "Mechanism",
+          "text": "Keeping the blanks in the total avoids understating the missing fraction.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "With only ten records a single correction changes this rate by ten percentage points.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "At the same sample size, a third blank would raise the rate to thirty percent.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Track subsequent batches before treating this observation as a stable operating rate.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "Report both counts with the percentage so later reviewers can recompute a combined rate across unequal batches.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "demo",
+      "kind": "embed",
+      "title": "Player placeholder",
+      "key": "No recording is bundled.",
+      "description": "This synthetic player illustrates where an approved walkthrough could be linked.",
+      "alt": "Example storyboard showing an empty route box beside the review queue.",
+      "credit": "Training fixture",
+      "license": "Placeholder only",
+      "source": "https://www.youtube-nocookie.com/embed/___________",
+      "sources": [
+        "ledger"
+      ],
+      "notes": [
+        {
+          "id": "note-3",
+          "at": 3,
+          "title": "Mechanism",
+          "text": "A walkthrough could show how an operator locates an exception using the scan ID.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "A demonstration cannot verify the recorded counts. Check the saved rows directly.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "Use a fictional identifier in the storyboard so a reviewer can follow the lookup without access to a real record.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "Before sharing a real recording, remove identifying labels and confirm permission to embed.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "Provide the lookup steps in text as well, so a blocked player does not interrupt the audit.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "outlooks": [
+    {
+      "id": "review",
+      "title": "Conditional result",
+      "key": "Review could change coverage.",
+      "summary": "Consider what happens if one missing label is recovered.",
+      "sources": [
+        "ledger"
+      ],
+      "sections": [
+        {
+          "label": "One correction",
+          "text": "Nine rows would have a label if exactly one slip were matched.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": "note-3",
+          "at": 3,
+          "title": "Mechanism",
+          "text": "Recovering a route changes classification while preserving intake.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-4",
+          "at": 4,
+          "title": "Method and limits",
+          "text": "This assumes no rows are added and no existing assignments are overturned.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-4",
+          "at": 4,
+          "title": "Cross-check",
+          "text": "A match must identify one existing scan uniquely. A slip matching two records would leave the scenario unresolved.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "note-5",
+          "at": 5,
+          "title": "Implication",
+          "text": "If the second slip is unavailable, record that uncertainty alongside the revised fraction.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "check-5",
+          "at": 5,
+          "title": "Follow-up",
+          "text": "A recovered North label would yield six North and three South, leaving one pending.",
+          "sources": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "outlook-review": {
+      "docked": true
+    },
+    "scope": {
+      "rect": [
+        16,
+        16,
+        552,
+        348
+      ],
+      "mobileHeight": 390
+    }
+  },
+  "synthesis": [
+    {
+      "text": "The missing labels limit lane comparisons even though the batch total reconciles.",
+      "sources": [
+        "ledger"
+      ],
+      "needs": {
+        "scope": 2,
+        "lanes": 3
+      }
+    },
+    {
+      "text": "A successful review could leave a single unresolved scan.",
+      "sources": [
+        "ledger"
+      ],
+      "needs": {
+        "outlook-review": 2
+      }
+    }
+  ]
+}

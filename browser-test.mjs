@@ -1,0 +1,151 @@
+// Optional browser integration suite. Provide Playwright and a Chromium build.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const {chromium} = createRequire(import.meta.url)('playwright-core');
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+const temp = mkdtempSync(join(tmpdir(),'aperture-browser-'));
+const errors = [];
+try {
+  const site = join(temp,'site');
+  const input = JSON.parse(readFileSync('examples/parcel.json','utf8'));
+  input.sources.push({...input.sources[0],id:'review',title:'Review-only source',url:'https://example.org/review'});
+  input.sources.push({...input.sources[0],id:'deep',title:'Full-only source',url:'https://example.org/full'});
+  const scope = input.candidates[0];
+  scope.sources.push('deep');
+  scope.keySources = scope.summarySources = ['ledger'];
+  scope.notes.at(-1).sources = ['deep'];
+  const outlook = input.outlooks[0];
+  for (const record of [outlook,...outlook.sections,...outlook.notes,input.synthesis[1]]) record.sources = ['review'];
+  const limited = input.candidates.find(c => c.id === 'checks');
+  limited.maxDepth = 3;
+  limited.limitedReason = 'No audit results are available.';
+  limited.notes = [];
+  mkdirSync(join(temp,'media'));
+  const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
+  writeFileSync(join(temp,'media','pixel.png'),pixel);
+  input.sources.push({...input.sources[0],id:'pixel',title:'Pixel-only source',url:'https://example.org/pixel'});
+  const still = structuredClone(input.media[0]);
+  delete still.source;
+  Object.assign(still,{id:'still',kind:'image',title:'Sample still',poster:'media/pixel.png',
+    key:'One pixel occupies the frame.',description:'The tiny fixture tests a packaged PNG.',changes:'Unchanged',alt:'Single test pixel',sources:['pixel']});
+  const evidence = ['The image occupies a square.','Width equals height.','No scaling was applied.',
+    'A larger example would test alignment.','Inspect the original dimensions before printing.'];
+  still.notes.forEach((note,i) => Object.assign(note,{text:evidence[i],sources:['pixel']}));
+  input.media.push(still);
+  input.mediaGroups = [{id:'demo',title:'Media choices',refs:['demo','still']}];
+  const file = join(temp,'input.json');
+  writeFileSync(file,JSON.stringify(input));
+  execFileSync(process.execPath,['render.mjs',file,site,'--local-media']);
+  for (const width of [280,390,1366]) {
+    const mobile = width < 900;
+    const page = await browser.newPage({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    page.setDefaultTimeout(4000);
+    page.on('pageerror',error => errors.push(error.message));
+    const requests = [];
+    await page.route(/^https?:/, route => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    await page.goto(pathToFileURL(join(site,'index.html')).href);
+    const loc = selector => page.locator(selector);
+    const press = selector => mobile ? loc(selector).tap() : loc(selector).click();
+    const size = async name => {
+      await press('#panel-scope .sizes');
+      await press('[data-size="'+name+'"]');
+    };
+    const tier = async (name,compiled=false) => assert.equal(
+      await loc(compiled ? '#reading-panel-scope' : '#panel-scope').getAttribute('data-tier'),name);
+    assert.equal(await loc('#error').textContent(),'');
+    await tier('m');
+    const register = loc('#panel-references');
+    assert.doesNotMatch(await register.innerText(),/Full-only source/);
+    await press('#compact-all');
+    assert.equal(await loc('.window:not([hidden]):not([data-tier="xs"])').count(),0);
+    await press('#compile');
+    await tier('xs',true);
+    assert.equal(await loc('.reading-section:not([data-tier="xs"])').count(),0);
+    assert.match(await loc('#reading-panel-scope').innerText(),/Two scans lack a route/);
+    assert.doesNotMatch(await loc('#reading').innerText(),/Full-only source|Review-only source|fictional batch|Audit the blank/);
+    await press('#include-docked');
+    assert.match(await loc('#reading').innerText(),/Review-only source/);
+    assert.doesNotMatch(await loc('#reading').innerText(),/Nine rows|Full-only source/);
+    await press('#include-docked');
+    await press('#compile');
+    await press('#restore-all');
+    await tier('m');
+    await size('compact');
+    await tier('s');
+    await size('deep');
+    await tier('xl');
+    assert.doesNotMatch(await register.innerText(),/Full-only source/);
+    await size('full');
+    assert.match(await register.innerText(),/Full-only source/);
+    await tier('xxl');
+    await press('#compile');
+    await tier('xxl',true);
+    assert.match(await loc('#reading-panel-references').innerText(),/Full-only source/);
+    assert.match(await loc('#reading-panel-scope').innerText(),/Audit the blank/);
+    assert.equal(await loc('#reading-panel-outlook-review').count(),0);
+    assert.doesNotMatch(await loc('#reading').innerText(),/single unresolved|Nine rows|Review-only source/);
+    assert.equal(await loc('iframe').count(),0);
+    assert.deepEqual(requests,[]);
+    assert.doesNotMatch(await loc('#reading').innerText(),/Pixel-only source/);
+    const media = loc('#reading-panel-media-demo');
+    await media.locator('select').selectOption('still');
+    await media.locator('img').waitFor();
+    await media.locator('img').evaluate(img => img.decode());
+    assert.match(await loc('#reading-panel-references').innerText(),/Pixel-only source/);
+    await media.locator('select').selectOption('demo');
+    await press('#reading-panel-media-demo [data-embed]');
+    await loc('iframe').waitFor({state:'attached'});
+    assert.equal(await loc('iframe').getAttribute('allow'),"autoplay 'none'; fullscreen");
+    await press('#compile');
+    assert.equal(await loc('iframe').count(),0);
+    await size('restore');
+    await tier('s');
+    await press('#compile');
+    await tier('s',true);
+    assert.doesNotMatch(await loc('#reading').innerText(),/Full-only source/);
+    assert.doesNotMatch(await loc('#reading-panel-scope').innerText(),/Audit the blank|five North/);
+    await press('#compile');
+    await press('#expand-all');
+    await tier('xxl');
+    assert.equal(await loc('#panel-checks .sizes').textContent(),'3/3 ▾');
+    await press('#compile');
+    assert.match(await loc('#reading-panel-checks').innerText(),/No audit results/);
+    assert.equal(await loc('#reading-panel-checks').getAttribute('data-tier'),'l');
+    assert.match(await loc('#executive').innerText(),/limit lane comparisons/);
+    assert.equal(await loc('#reading-panel-system [data-node-id]').count(),6);
+    await press('#compile');
+    await press('#restore-all');
+    await tier('s');
+    if (!mobile) {
+      await loc('#panel-scope .move').dblclick();
+      await tier('xxl');
+      await loc('#panel-scope .move').dblclick();
+      await tier('s');
+    }
+    console.log('Verified depth, compile, docking, gated embed and restore at',width);
+    await page.close();
+  }
+  const gallery = await browser.newPage({reducedMotion:'reduce'});
+  gallery.setDefaultTimeout(5000);
+  await gallery.goto(pathToFileURL(resolve('dist/index.html')).href + '?report=genz');
+  assert.equal(await gallery.locator('#error').textContent(),'');
+  const selector = gallery.locator('.window:not([hidden])[data-kind="chart"] select').first();
+  const panel = await selector.evaluate(el => el.closest('.window').dataset.panel);
+  const choice = await selector.selectOption({index:1});
+  await gallery.click('#compile');
+  assert.equal(await gallery.locator('#reading-panel-' + panel + ' select').inputValue(),choice[0]);
+  assert.deepEqual(errors,[]);
+  console.log('Verified selected gallery dataset');
+} finally {
+  await browser.close();
+  rmSync(temp,{recursive:true,force:true});
+}

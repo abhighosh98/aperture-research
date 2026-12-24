@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/2ff5ecd9-8b10-4dd2-bfb6-5ddd0a732f14
 
 ## Choose what goes into the report
 
-**Keep three panels, set aside five.** Minimize panels to the dock, then use the arrow in each remaining title bar to set its reading depth. Here we choose **Deep reading** for one chart and leave the other two at launch size.
+**Keep three panels, set aside five.** Minimize panels to the dock, then use the level menu in each remaining title bar to set its reading depth. Here we choose **Deep reading** for one chart and leave the other two at launch size.
 
 ![Three charts remain on the whiteboard with the reading size menu open on the first chart](docs/screenshots/ai-select.png)
 
@@ -42,7 +42,7 @@ A person or research agent gathers and verifies the evidence. Aperture selects c
 
 Download the repository ZIP and extract it, or clone it with Git. Open [dist/index.html](dist/index.html) from the extracted folder in a modern browser. Switch between **AI in 2027**, **Gen Z at work** and **JEPA**. These are saved research examples with a December 2026 cutoff. Treat forecasts as conditional and check the sources before reuse.
 
-- Drag a corner to reveal more detail. Double-click the title to expand or restore a panel.
+- Drag a corner or use the title bar’s current/maximum level menu. Double-click or double-tap a title for **Full evidence** and again to restore the previous size. **Deep reading** is level 4. **Expand all** reaches each open panel’s limit, even on narrow phones. **Compact all** returns open panels to level 0 headlines. Individual **Compact** shows level 1 summaries.
 - Scroll to pan. Choose **Read** to scroll within a panel and **Done** or Escape to return. Use the stacked layout on a phone.
 - **Compile report** respects included panels, selected data and current depth. Use **Print / Save PDF** for a reading copy. Notes and layouts stay in browser storage. Use a fresh report ID when changing topics.
 
@@ -58,6 +58,10 @@ node render.mjs examples/moon.json build
 ```
 
 The first render command validates and prints the plan. The second creates a **new** folder with an independent site and component-plan.json. Open build/index.html or, with Python 3, run `python -m http.server 8000 --bind 127.0.0.1 --directory build` and visit http://127.0.0.1:8000/. Use dist in place of build to serve the gallery. Host only the intended output folder. Review its contents before sharing.
+
+Generated reports must provide at least two distinct cited increments at each of levels 4 and 5 or declare a supported `maxDepth` and `limitedReason`. The [authoring guide](AUTHORING.md) gives the requirements for each kind and explains layout, docking, scenarios and synthesis. Validation checks structure and repeated content. Authors still verify each claim.
+
+Run `node render.mjs examples/parcel.json practice` for a fictional example covering all 13 kinds. Grouped media can use an allow-listed player loaded on request or authorized local stills and silent WebM files. Local packaging requires explicit opt-in and video validation needs ffprobe. This example has a placeholder ID and works as a text report offline. See [browser checks](QA.md) for optional integration tests.
 
 ### Claude and Codex
 

@@ -17,6 +17,7 @@ const panelFlight = (() => {
   function snapshot(element, rect, visible) {
     const clone = element.cloneNode(true);
     clone.hidden = false;
+    for (const frame of clone.querySelectorAll('iframe')) frame.remove();
     for (const node of [clone, ...clone.querySelectorAll('[id], [autofocus], [name]')]) {
       for (const attr of ['id', 'autofocus', 'name']) node.removeAttribute(attr);
     }

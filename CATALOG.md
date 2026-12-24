@@ -9,7 +9,7 @@
 3. Set the panel’s launch rectangle `[x,y,width,height]`, stacked height and initial docking state. The panel ID is also its component reference. Add it to the editorial reading order. Existing chart records retain ownership of their alternative datasets, units and denominators.
 4. Verify progressive disclosure with a physical resize, a compiled report, a narrow viewport and print. Use `node catalog-test.mjs` from this folder to verify the catalog fixtures and rejected inputs.
 
-`key` is the shortest claim or relationship. `summary` explains it in plain language. Each note has `{at,title,text,sources}`. An item’s citations must be drawn from the component’s registered sources. The planner records why it selected a component so editorial decisions can be reviewed alongside the evidence.
+`key` is the shortest claim or relationship. `summary` explains it in plain language. Generated notes use `{id,at,title,text,sources}` and generated blocks also need an id. An item’s citations must be drawn from the component’s registered sources. The planner records why it selected a component so editorial decisions can be reviewed alongside the evidence.
 
 ## Payloads
 
@@ -40,13 +40,15 @@ Example candidate before layout assignment
       {"id":"gap","at":2,"label":"Measure the gap","detail":"Use the marked measurement points.","sources":["manual"]}
     ]
   },
-  "notes": [{"at":3,"title":"Measurement condition","text":"Record the gap after the shield is seated.","sources":["manual"]}]
+  "maxDepth": 2,
+  "limitedReason": "The inspection sheet records only these two checks.",
+  "notes": []
 }
 ```
 
 ## Depth and rendering rules
 
-- The existing Aperture tiers are 0–5. Ranks 0–1 show the key and summary. At rank 1 a math panel also shows its core equation. Rank 2 introduces the primary data. Ranks 3–5 add supported evidence as the window gains reading space. World dimensions determine the desktop tier, and available width and panel height determine the stacked tier.
+- The existing Aperture tiers are 0–5. Rank 0 shows the key. Rank 1 shows the standalone summary. At rank 1 a math panel also shows its core equation. Rank 2 introduces the primary data. Ranks 3–5 add supported evidence as the window gains reading space. World dimensions determine the desktop tier, and height determines the stacked tier. See the [generated report contract](AUTHORING.md) for required increments and evidence limits.
 - Graph nodes specify `id`, `label`, `role`, `at`, `col`, `row`, `detail`, `sources` and optional `group`. Edges specify `id`, `from`, `to`, `label`, `relation`, `at` and `sources`. The first graph contains 3–5 connected nodes. Expanded graphs introduce additional nodes and edges with stable IDs and positions. An edge can appear only once both endpoints are visible. Diagrams have a text equivalent, and selecting a node at rank 4 or 5 opens its sourced explanation.
 - Graphs are capped at 24 nodes, 38 edges, six lanes and an eight-by-eight coordinate grid. Equations are capped at six per panel, 160 tokens per tree and depth 12. Code blocks hold up to 4,200 characters, notes up to 2,200. Timeline dates use full calendar dates and a separate status. Source IDs, cross-references, bounds and union shape are validated at load.
 - Trusted templates use escaped string fields and fixed shapes. Graph path coordinates come from bounded integer positions. Math uses native MathML with a plain-text equivalent in standard and larger views. Structured text treats Markdown-like markers and tags as literal text. External hyperlinks are user-activated and use registered source entries. The app bundles its own scripts, styles and licensed legacy media.
