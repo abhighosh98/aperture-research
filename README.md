@@ -18,41 +18,22 @@ Download the repository ZIP and extract it, or clone it with Git. Open [dist/ind
 
 ## Inside the reports
 
-<details>
-<summary>Compare survey responses in a compiled report</summary>
+![Expanded JEPA graph showing the context encoder, predictor, teacher updates and target encoder](docs/screenshots/jepa-desktop-depth.png)
+
+*Expand the graph to trace how JEPA builds a target. Select a node to inspect its sources.*
 
 ![Table of Gen Z and millennial career preferences with question wording, numbered citations and sample sizes](docs/screenshots/genz-desktop-compiled.png)
 
-*The question column separates a primary career goal from longer-term interest in management.*
+*The compiled report keeps survey wording, sample sizes and citations beside the comparison.*
 
-</details>
-
-<details>
-<summary>Read the equations behind JEPA</summary>
-
-![JEPA prediction loss, two model-specific distance equations and the teacher update, each with a plain-language explanation](docs/screenshots/jepa-compiled-objectives.png)
-
-*Compare how I-JEPA and V-JEPA 2 measure prediction error, then follow the citations to the papers.*
-
-</details>
-
-<details>
-<summary>Follow an implementation walkthrough</summary>
-
-![V-JEPA feature extraction and training pseudocode with a notebook link and numbered references](docs/screenshots/jepa-compiled-implementation.png)
-
-*Check the input settings alongside the pseudocode before trying the linked notebook.*
-
-</details>
-
-<details>
-<summary>Read on a phone</summary>
+| Equations | Implementation |
+| --- | --- |
+| ![JEPA prediction loss, two model-specific distance equations and the teacher update, each with a plain-language explanation](docs/screenshots/jepa-compiled-objectives.png) | ![V-JEPA feature extraction and training pseudocode with a notebook link and numbered references](docs/screenshots/jepa-compiled-implementation.png) |
+| Compare two prediction losses with plain-language explanations. | Follow the pseudocode and check the linked notebook. |
 
 ![Narrow screen showing the JEPA objective above the implementation walkthrough in a single column](docs/screenshots/jepa-mobile-390-math.png)
 
-*The equation, explanation and citations stay together as the report stacks vertically.*
-
-</details>
+*On a phone, the equation, explanation and citations stay together in one column.*
 
 ## Build your own
 
