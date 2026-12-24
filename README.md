@@ -1,5 +1,11 @@
 # Aperture Research · V5
 
+
+
+https://github.com/user-attachments/assets/2ff5ecd9-8b10-4dd2-bfb6-5ddd0a732f14
+
+
+
 **Turn a wall of text into an infinite whiteboard.** Put a chart beside the claim you want to check. Expand it to see the evidence, then build a report from the panels you keep.
 
 **[▶ Watch the 49-second demo](docs/aperture-demo.mp4)** · [Download MP4](docs/aperture-demo.mp4?raw=true) · 720p · 4.81 MB
